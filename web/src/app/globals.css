@@ -1,0 +1,131 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@theme inline {
+  --color-ink: #26242e;
+  --color-violet: #744ad2;
+  --color-brand: #6838c8;
+  --color-brand2: #532aa6;
+  --color-deep: #b3202a; /* errors and wrong answers only */
+  --color-cloud: #f4f2f9;
+  --color-night: #1c1333;
+  --color-night2: #2d2150;
+  --color-plum: #744ad2;
+  --color-lilac: #cdb8ff;
+  --color-line: #e6e2ef;
+  --color-mute: #5f5d6b;
+  --color-phy: #6838c8;
+  --color-che: #565463;
+  --color-mat: #a78bfa;
+  --color-bio: #9333a8;
+  --color-ok: #00754f;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.1875rem;
+  --shadow-card: 0 0 0 1px rgb(28 19 51 / .05), 0 2px 6px rgb(28 19 51 / .03);
+  --shadow-pop: 0 18px 50px rgb(38 36 46 / .18);
+  --font-sans: var(--font-poppins), "Nirmala UI", sans-serif;
+  --font-head: var(--font-poppins), "Nirmala UI", sans-serif;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body { background: #fff; color: var(--color-ink); font-family: var(--font-poppins), "Nirmala UI", sans-serif; font-size: 15px; line-height: 1.55; }
+h1, h2, h3, h4, .hd { font-family: var(--font-poppins), "Nirmala UI", sans-serif; font-weight: 600; line-height: 1.25; letter-spacing: -0.012em; text-wrap: balance; }
+.logo { display: inline-block; vertical-align: middle; white-space: nowrap; font-family: var(--font-logo), var(--font-poppins), sans-serif; font-weight: 700; line-height: 1.25; letter-spacing: -0.035em; background: linear-gradient(95deg, #581fb0 35%, #9a63f7); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.logo-light { background-image: linear-gradient(95deg, #fff 45%, #c4a9ff); }
+@media (forced-colors: active) { .logo { background: none; color: CanvasText; } }
+/* Page titles and headline numbers use the landing page's typeface. */
+.wide, .big { font-family: var(--font-anek), var(--font-poppins), "Nirmala UI", sans-serif; font-weight: 500; letter-spacing: -.03em; line-height: 1; }
+.wide { padding-top: .06em; }
+.auth .wide { font-family: var(--font-poppins), "Nirmala UI", sans-serif; font-weight: 700; letter-spacing: -.022em; line-height: 1.25; padding: 0; }
+/* The slanted edge every photo and film shares inside the site. */
+.slant { clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); }
+@media (max-width: 639px) { .slant-sm { clip-path: none; } }
+/* Single-column pages sit on one white sheet; the action bar joins its bottom edge on a computer. */
+.page > div { background: #fff; border-radius: 22px; box-shadow: var(--shadow-card); }
+@media (min-width: 1024px) {
+  .page:has(+ .foot) { padding-bottom: 0; } .page:has(+ .foot) > div { border-radius: 22px 22px 0 0; padding-bottom: 28px; }
+  .page + .foot > div > div { background: #fff; border-radius: 0 0 22px 22px; padding: 0 40px 40px; }
+}
+.h-hero { font-size: clamp(38px, min(4.9vw, 8.4vh), 74px); font-weight: 700; line-height: 1.05; letter-spacing: -0.035em; }
+.h-sec { font-size: clamp(32px, 3.9vw, 54px); line-height: 1.08; letter-spacing: -0.03em; }
+button, [role="button"], a, select, label { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .45; }
+:focus-visible { outline: 3px solid var(--color-phy); outline-offset: 2px; }
+/* The box around these inputs shows the focus, so the input itself must not draw a second one. */
+input.outline-none:focus-visible, .searchbox input:focus-visible { outline: none; }
+:has(> input.outline-none:focus) { box-shadow: 0 0 0 4px rgb(124 58 237 / .16); border-color: var(--color-violet); }
+.searchbox { display: flex; align-items: center; gap: 4px; background: #fff; border: 1.5px solid #d3d1db; border-radius: 999px; transition: border-color .15s, box-shadow .15s; }
+.searchbox:hover { border-color: #aeabbb; }
+.searchbox:has(input:focus) { border-color: var(--color-violet); box-shadow: 0 0 0 4px rgb(124 58 237 / .16); }
+.searchbox input { flex: 1; min-width: 0; height: 100%; background: transparent; }
+.num { font-variant-numeric: tabular-nums; }
+.noscroll { scrollbar-width: none; }
+.noscroll::-webkit-scrollbar { display: none; }
+.katex { font-size: 1.08em; }
+
+.field { width: 100%; border: 1.5px solid var(--color-line); border-radius: 12px; padding: 11px 15px; background: #fff; font-size: 15px; min-width: 0; }
+.field:focus { outline: none; border-color: var(--color-ink); }
+
+.wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 20px; }
+@media (min-width: 640px) { .wrap { padding-inline: 32px; } }
+.sheet { background: #fff; box-shadow: var(--shadow-card); border-radius: 20px; padding: 20px; min-width: 0; }
+@media (min-width: 640px) { .sheet { padding: 24px; } }
+/* Full-screen layer behind payment, submit and retry dialogs. */
+.layer { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; background: rgb(33 31 41 / .65); }
+.layer > * { max-height: 92dvh; overflow-y: auto; }
+@media (min-width: 640px) { .layer { align-items: center; padding: 24px; } .layer > * { max-width: 520px; border-radius: 16px !important; } }
+.cq { container-type: size; }
+
+@keyframes sheet { from { transform: translateY(100%); } }
+@keyframes pop { from { transform: scale(.92); opacity: 0; } }
+@keyframes fill { from { transform: scale(0); } }
+@keyframes drift { 0% { left: 6%; top: 12% } 25% { left: 58%; top: 30% } 50% { left: 34%; top: 72% } 75% { left: 62%; top: 60% } 100% { left: 6%; top: 12% } }
+.a-sheet { animation: sheet .26s cubic-bezier(.2,.8,.2,1); }
+.a-pop { animation: pop .18s ease-out; }
+.a-fill { animation: fill .22s cubic-bezier(.3,1.5,.5,1); }
+.a-drift { animation: drift 40s linear infinite; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; } }
+@media print { .noprint { display: none !important; } }
+
+/* Landing page */
+/* One flat colour from the film to the courses: no fades, no seams. */
+.lp-sky { background: #1c1333; }
+.lp main h1, .lp main h2 { font-family: var(--font-anek), var(--font-poppins), sans-serif; font-weight: 300; letter-spacing: -.032em; }
+.lp main h1 { font-size: clamp(50px, min(6.7vw, 13vh), 116px); line-height: .96; padding-bottom: .16em; margin-bottom: -.16em; }
+.lp main h2 { font-size: clamp(42px, min(5.2vw, 10vh), 84px); line-height: 1; padding-bottom: .14em; margin-bottom: -.14em; }
+.lp main h3 { font-family: var(--font-anek), var(--font-poppins), sans-serif; font-weight: 500; letter-spacing: -.02em; line-height: 1.02; }
+.lp .lead { font-size: clamp(17px, 1.35vw, 21px); line-height: 1.55; }
+.lp-film { position: absolute; inset: 0; background: #1c1333; overflow: hidden; }
+.lp-film video { position: absolute; top: 0; right: 0; width: 80%; height: 100%; }
+.lp-film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(28 19 51 / .8), rgb(28 19 51 / 0) 24%), linear-gradient(90deg, #1c1333 20%, rgb(28 19 51 / .86) 34%, rgb(28 19 51 / .25) 54%, rgb(28 19 51 / 0) 68%); }
+@media (max-width: 767px) { .lp-film video { width: 100%; height: 62%; } .lp-film::after { background: linear-gradient(180deg, rgb(28 19 51 / .7), rgb(28 19 51 / 0) 18%, rgb(28 19 51 / 0) 34%, #1c1333 60%); } }
+
+/* A doubt travelling between student and teacher. */
+.connect-plane { position: absolute; left: 0; top: 0; aspect-ratio: 4 / 3; offset-rotate: auto; opacity: 0; animation: connect-fly 1.15s cubic-bezier(.45,.05,.35,1) both; }
+.connect-live { animation: connect-flow .6s linear infinite; }
+.connect-dot { animation: connect-dot .8s ease-in-out infinite; }
+@keyframes connect-fly { 0% { offset-distance: 0%; opacity: 0; } 12%, 85% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes connect-flow { to { stroke-dashoffset: -24; } }
+@keyframes connect-dot { 50% { translate: 0 -4px; opacity: .4; } }
+
+/* Log in, for students and for every panel: a night sky with a violet glow at the horizon, and one form in the middle. */
+.auth { position: relative; isolation: isolate; overflow: hidden; min-height: 100dvh; display: grid; place-items: center; padding: 92px 20px 48px; color: #fff; background: radial-gradient(120% 62% at 72% 112%, #6b45c4 0%, #3a2378 38%, rgb(16 10 32 / 0) 100%), #08060f; }
+.auth-logo { position: absolute; top: 28px; left: 0; right: 0; width: max-content; margin: auto; z-index: 1; }
+.auth-form { position: relative; width: 100%; max-width: 480px; }
+.auth-form .px-5 { padding-inline: 0; }
+.auth-form .sticky { position: static; border: 0; background: none; margin-top: 24px; }
+.auth-form .sticky > div, .auth-form .pb-12 { padding-block: 0; }
+.auth-form header { padding-top: 0; }
+.auth-form .field, .auth-glass { background: rgb(255 255 255 / .07); border: 1px solid rgb(255 255 255 / .2); color: #fff; transition: border-color .15s, background-color .15s; }
+.auth-form .field { border-radius: 16px; min-height: 58px; padding: 14px 18px; font-size: 17px; }
+.auth-form .field::placeholder, .auth-glass input::placeholder { color: rgb(255 255 255 / .55); }
+.auth-form .field:focus, .auth-glass:focus-within, button.auth-glass:hover { border-color: #b79cff; background: rgb(255 255 255 / .11); }
+.auth-form input:-webkit-autofill { -webkit-text-fill-color: #fff; caret-color: #fff; transition: background-color 9999s; }
+.auth-form .bg-brand { min-height: 56px; border-radius: 16px; font-size: 17px; background: #7c4de0; }
+.auth-form .bg-brand:hover { background: #8b5cf0; }
+.auth-form .text-mute { color: rgb(255 255 255 / .72); }
+.auth-form .text-deep { color: #ffb0b6; }
+.auth-form .border-line { border-color: rgb(255 255 255 / .24); }
+.auth-form .border-ink { border-color: #fff; }
+.auth-form .border-brand { border-color: #b79cff; }
+.auth-form .bg-cloud { background: rgb(255 255 255 / .08); }
