@@ -9,9 +9,9 @@ import { useDB } from "@/lib/store";
 export const cx = (...a: (string | number | false | null | undefined)[]) => a.filter(Boolean).join(" ");
 export const SUB: Record<Subject, { bg: string; fg: string; hex: string; hi: string }> = {
   Physics: { bg: "bg-phy", fg: "text-white", hex: "#ff693d", hi: "भौतिकी" },
-  Chemistry: { bg: "bg-che", fg: "text-white", hex: "#e9f0f5", hi: "रसायन" },
+  Chemistry: { bg: "bg-che", fg: "text-white", hex: "#6b8cae", hi: "रसायन" },
   Maths: { bg: "bg-mat", fg: "text-ink", hex: "#ff693d", hi: "गणित" },
-  Biology: { bg: "bg-bio", fg: "text-white", hex: "#e9f0f5", hi: "जीव विज्ञान" },
+  Biology: { bg: "bg-bio", fg: "text-white", hex: "#6b8cae", hi: "जीव विज्ञान" },
 };
 
 /* ---------- Brand ---------- */
