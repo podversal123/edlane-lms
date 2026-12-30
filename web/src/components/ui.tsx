@@ -117,7 +117,7 @@ export function Columns({ data, fmt = String, color = "#ff693d", h = 170, title 
           </button>
         ))}
       </div>
-      <div className="flex gap-[2px] mt-1 text-[13px] text-mute num">{data.map((d, i) => <span key={i} className="flex-1 text-center whitespace-nowrap overflow-visible">{data.length > 9 && i % 2 ? "" : d.k}</span>)}</div>
+      <div className="flex gap-[2px] mt-1 text-[13px] text-mute num">{data.map((d, i) => <span key={i} className={cx("flex-1 min-w-0 flex justify-center whitespace-nowrap", data.length > 9 && i % 4 && "max-sm:text-[0px]")}>{data.length > 9 && i % 2 ? "" : d.k}</span>)}</div>
     </figure>
   );
 }

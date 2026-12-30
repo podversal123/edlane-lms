@@ -280,3 +280,7 @@ html { color-scheme: dark; background: #172c45; }
 .app-ice.canvas .field:not(#_) { --color-ink: #172c45; --color-mute: rgb(23 44 69 / .7); --color-line: rgb(23 44 69 / .22); background-color: #fff; color: #172c45; }
 .app-ice.canvas .field:not(#_)::placeholder { color: rgb(23 44 69 / .6); }
 .app-ice.canvas .field:not(#_):focus { border-color: #ff693d; }
+
+/* Small screens: a grid or flex child may shrink below its content, so a long title never pushes the page sideways. */
+@layer base { :where(main .grid > *) { min-width: 0; } }
+select.field { max-width: 100%; }

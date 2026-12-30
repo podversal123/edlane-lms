@@ -8,6 +8,7 @@
 | `/` | Landing page before login, for students only |
 | `/earnings` | Earnings calculator for investors, linked from the last demo step |
 | `/demo` | Guided demo: student website and panel side by side, 8 steps |
+| `/panels` | One button for each panel |
 | `/screens` | Every screen in one list |
 | `/student` | Student website. Sample number button, code `123456` |
 | `/teacher/login`, `/counsellor/login`, `/admin/login`, `/super-admin/login` | Panels. Sample login is filled in |
