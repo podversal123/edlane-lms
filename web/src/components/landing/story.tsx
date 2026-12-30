@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Clip } from "@/components/board";
 
 /** The four moments side by side, so the whole story is read at a glance.
- *  There is no parent login, so the last one is advice and claims no feature. */
+ *  The last one is advice to parents and claims no feature. */
 const CHAPTERS = [
   { v: "study", x: "30%", name: "Stuck", title: "A chapter stops making sense", body: "The child reads the same page again, marks slip and they go quiet. Usually it is one small idea nobody has noticed.", label: "A student sitting with his notes, unsure" },
   { v: "neha-story", x: "47%", name: "Ask", title: "They ask, a teacher answers", body: "No raising a hand in front of sixty others. The teacher sees the exact second of the lecture and starts there.", label: "A teacher in front of a blackboard" },

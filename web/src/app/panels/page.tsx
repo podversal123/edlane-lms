@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BookOpen, GraduationCap, Headset, KeyRound, Settings2, Globe } from "lucide-react";
+import { ArrowRight, BookOpen, GraduationCap, Headset, KeyRound, Settings2, Globe, Users } from "lucide-react";
 import { Logo } from "@/components/ui";
 
 export const metadata: Metadata = { title: "All panels" };
@@ -8,6 +8,7 @@ export const metadata: Metadata = { title: "All panels" };
 const PANELS = [
   ["/", "Public website", "What a visitor sees before logging in", Globe],
   ["/student", "Student panel", "Lectures, tests, doubts, friends and counselling", BookOpen],
+  ["/parent/login", "Parent panel", "The child's lectures, tests and attendance", Users],
   ["/teacher/login", "Teacher panel", "Uploads, question bank, doubts and live classes", GraduationCap],
   ["/counsellor/login", "Counsellor panel", "Sessions, action plans and follow-ups", Headset],
   ["/admin/login", "Admin panel", "People, courses, approvals, orders and reports", Settings2],

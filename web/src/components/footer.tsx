@@ -8,7 +8,7 @@ export function Footer({ className, publicOnly }: { className?: string; publicOn
   const cols: [string, [string, string][]][] = [
     ["Courses", courses.filter(c => c.published).slice(0, 5).map(c => [c.title, "/student?s=course&id=" + c.id])],
     ["Learn", [["Live classes", "/student?s=timetable"], ["Test series", "/student?s=tests"], ["Mistake Book", "/student?s=mistakes"], ["Ask a doubt", "/student?s=doubts"], ["Counselling", "/student?s=counselling"]]],
-    ["For institutes", [["Teacher panel", "/teacher/login"], ["Counsellor panel", "/counsellor/login"], ["Admin panel", "/admin/login"], ["Super Admin panel", "/super-admin/login"], ["Guided demo", "/demo"], ["All panels", "/panels"]]],
+    ["For institutes", [["Parent panel", "/parent/login"], ["Teacher panel", "/teacher/login"], ["Counsellor panel", "/counsellor/login"], ["Admin panel", "/admin/login"], ["Super Admin panel", "/super-admin/login"], ["Guided demo", "/demo"], ["All panels", "/panels"]]],
     ["Policies", [["Privacy", "/legal/privacy"], ["Terms", "/legal/terms"], ["Refunds", "/legal/refund"], ["All screens", "/screens"]]],
   ];
   // The page before login speaks to students only.

@@ -2,7 +2,7 @@
 export type Scr = { name: string; url: string };
 const st = (name: string, s: string): Scr => ({ name, url: `/student?bare=1&s=${s}` });
 const w = (p: string) => (name: string, s: string): Scr => ({ name, url: `/${p}${s ? "/" + s : ""}` });
-const t = w("teacher"), c = w("counsellor"), a = w("admin"), s = w("super-admin"), l = w("legal");
+const pa = w("parent"), t = w("teacher"), c = w("counsellor"), a = w("admin"), s = w("super-admin"), l = w("legal");
 export const GROUPS: { panel: string; color: string; list: Scr[] }[] = [
   { panel: "Student website", color: "#ff693d", list: [
     st("Splash", "splash"), st("Language", "language"), st("Onboarding", "onboarding"), st("Login", "login"), st("OTP code", "otp"),
@@ -17,6 +17,7 @@ export const GROUPS: { panel: string; color: string; list: Scr[] }[] = [
     st("Cart", "cart"), st("Checkout", "checkout"), st("Payment success", "paid"), st("Payment failed", "payfailed"), st("Orders", "orders"), st("GST invoice", "invoice&id=ORD-1042"),
     st("Profile", "profile"), st("Edit profile", "edit"), st("Help and support", "help"), st("Progress", "progress"), st("Attendance", "attendance"), st("Devices", "devices"),
     st("Update required", "update"), st("Maintenance", "maintenance"), st("No internet", "offline") ] },
+  { panel: "Parent panel", color: "#172c45", list: [ pa("Login", "login"), pa("Overview", ""), pa("Lectures", "lectures"), pa("Tests", "tests"), pa("Attendance", "attendance") ] },
   { panel: "Teacher panel", color: "#ff693d", list: [ t("Login", "login"), t("Today", ""), t("Upload lecture", "upload"), t("Upload PDF", "pdf"), t("My lectures", "content"), t("Chapter order", "arrange"), t("Question bank", "bank"), t("Question editor", "question"), t("Import questions", "import"), t("Test builder", "tests"), t("Doubt inbox", "doubts"), t("Live classes", "live"), t("Performance", "reports"), t("Stuck map", "stuck") ] },
   { panel: "Counsellor panel", color: "#172c45", list: [ c("Login", "login"), c("Today", ""), c("Sessions", "sessions"), c("Session room", "room?id=se3"), c("Availability and fee", "availability"), c("Students", "students"), c("Follow-ups", "followups") ] },
   { panel: "Admin panel", color: "#ff693d", list: [ a("Login", "login"), a("Overview", ""), a("Students", "students"), a("Teachers", "teachers"), a("Safety reports", "safety"), a("Counselling", "counselling"), a("Import people", "import"), a("Courses and batches", "courses"), a("Content approval", "approvals"), a("Timetable", "timetable"), a("Coupons", "coupons"), a("Banners", "banners"), a("Orders and refunds", "orders"), a("Reports", "reports"), a("Notifications", "notify") ] },

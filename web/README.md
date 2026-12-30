@@ -11,7 +11,7 @@
 | `/panels` | One button for each panel |
 | `/screens` | Every screen in one list |
 | `/student` | Student website. Sample number button, code `123456` |
-| `/teacher/login`, `/counsellor/login`, `/admin/login`, `/super-admin/login` | Panels. Sample login is filled in |
+| `/parent/login`, `/teacher/login`, `/counsellor/login`, `/admin/login`, `/super-admin/login` | Panels. Sample login is filled in |
 
 Before a meeting press **Restart** in `/demo`, or **Reset sample data** under Demo controls (round button, bottom left of the student website).
 
