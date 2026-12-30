@@ -39,7 +39,7 @@ function WhatIf() {
 /** A full screen of film, the headline on its quiet side, and nothing else competing with them. */
 function Hero({ go }: { go: Go }) {
   return (
-    <section className="relative min-h-dvh flex items-center max-md:items-end pt-[72px] overflow-hidden bg-cloud text-ink">
+    <section className="relative min-h-dvh flex items-center max-lg:flex-col max-lg:items-stretch pt-[72px] overflow-hidden bg-cloud text-ink">
       <figure className="lp-film"><Clip v="hero" x="62%" label="A student listening to a lecture on a laptop and writing notes" className="size-full" /></figure><span aria-hidden className="lp-circle" />
       <div className="lp-panel">
         <h1 className="rise">Learn from<br />the question<br /><mark className="lp-mark">you got wrong</mark></h1>
