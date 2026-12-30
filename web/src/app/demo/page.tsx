@@ -30,7 +30,7 @@ export default function Demo() {
   const send = (n: number) => site.current?.contentWindow?.postMessage({ lms: STEPS[n].site[0], p: STEPS[n].site[1] }, location.origin);
   const go = (n: number) => { if (done && !seen.includes(i)) setSeen([...seen, i]); setI(n); setBase(at0(n)); send(n); };
   return (
-    <div className="lg:h-dvh flex flex-col bg-[#e1e0e6]">
+    <div className="lg:h-dvh flex flex-col bg-[#2e425a]">
       <header className="bg-night text-white"><div className="px-5 h-14 flex items-center gap-6 border-b border-white/10"><Link href="/"><Logo light size={24} /></Link>
         <ol className="flex-1 flex gap-1.5 overflow-x-auto noscroll">{STEPS.map((x, n) => { const ok = seen.includes(n) || (n === i && done); return <li key={x.t}><button aria-current={n === i ? "step" : undefined} aria-label={`Step ${n + 1}: ${x.t}`} onClick={() => go(n)} className={cx("h-9 px-3 rounded-lg flex items-center gap-2 whitespace-nowrap text-sm font-medium", n === i ? "bg-white text-ink" : "text-white/75 hover:bg-white/10")}>{ok ? <Check size={16} strokeWidth={3} className={n === i ? "text-ok" : "text-[#3fd49b]"} /> : <span className="num">{n + 1}</span>}<span className={cx(n !== i && "max-xl:hidden")}>{x.t}</span></button></li>; })}</ol>
         <button onClick={() => { resetDemo(); setSeen([]); setI(0); setBase(at0(0)); send(0); }} className="flex items-center gap-2 text-sm font-medium text-white/80 hover:text-white"><RotateCcw size={16} /><span className="max-sm:sr-only">Restart</span></button></div>

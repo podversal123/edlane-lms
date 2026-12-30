@@ -1,50 +1,52 @@
 @import "tailwindcss";
 @import "katex/dist/katex.min.css";
 
-@theme inline {
-  --color-ink: #26242e;
-  --color-violet: #744ad2;
-  --color-brand: #6838c8;
-  --color-brand2: #532aa6;
-  --color-deep: #b3202a; /* errors and wrong answers only */
-  --color-cloud: #f4f2f9;
-  --color-night: #1c1333;
-  --color-night2: #2d2150;
-  --color-plum: #744ad2;
-  --color-lilac: #cdb8ff;
-  --color-line: #e6e2ef;
-  --color-mute: #5f5d6b;
-  --color-phy: #6838c8;
-  --color-che: #565463;
-  --color-mat: #a78bfa;
-  --color-bio: #9333a8;
-  --color-ok: #00754f;
+@theme {
+  --color-ink: #e9f0f5;
+  --color-white: #e9f0f5;
+  --color-violet: #ff693d;
+  --color-brand: #ff693d;
+  --color-brand2: #ff693d;
+  --color-deep: #ff8f96; /* errors and wrong answers only */
+  --color-cloud: #172c45;
+  --color-gold: #ff693d;
+  --color-gold2: #ff693d;
+  --color-night: #172c45;
+  --color-night2: #172c45;
+  --color-plum: #ff693d;
+  --color-lilac: #ff693d;
+  --color-line: rgb(233 240 245 / .14);
+  --color-mute: rgb(233 240 245 / .74);
+  --color-phy: #172c45;
+  --color-che: #172c45;
+  --color-mat: #ff693d;
+  --color-bio: #172c45;
+  --color-ok: #3fd49b;
   --text-lg: 1.0625rem;
   --text-xl: 1.1875rem;
-  --shadow-card: 0 0 0 1px rgb(28 19 51 / .05), 0 2px 6px rgb(28 19 51 / .03);
-  --shadow-pop: 0 18px 50px rgb(38 36 46 / .18);
-  --font-sans: var(--font-poppins), "Nirmala UI", sans-serif;
-  --font-head: var(--font-poppins), "Nirmala UI", sans-serif;
+  --shadow-card: 0 0 0 1px rgb(23 44 69 / .07), 0 1px 3px rgb(23 44 69 / .04);
+  --shadow-lift: 0 0 0 1px rgb(255 105 61 / .16), 0 10px 24px -16px rgb(23 44 69 / .22);
+  --shadow-pop: 0 0 0 1px rgb(23 44 69 / .07), 0 30px 70px -20px rgb(23 44 69 / .36);
+  --font-sans: var(--font-ui), var(--font-poppins), "Nirmala UI", sans-serif;
+  --font-head: var(--font-ui), var(--font-poppins), "Nirmala UI", sans-serif;
 }
 
 html { -webkit-text-size-adjust: 100%; }
-body { background: #fff; color: var(--color-ink); font-family: var(--font-poppins), "Nirmala UI", sans-serif; font-size: 15px; line-height: 1.55; }
-h1, h2, h3, h4, .hd { font-family: var(--font-poppins), "Nirmala UI", sans-serif; font-weight: 600; line-height: 1.25; letter-spacing: -0.012em; text-wrap: balance; }
-.logo { display: inline-block; vertical-align: middle; white-space: nowrap; font-family: var(--font-logo), var(--font-poppins), sans-serif; font-weight: 700; line-height: 1.25; letter-spacing: -0.035em; background: linear-gradient(95deg, #581fb0 35%, #9a63f7); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.logo-light { background-image: linear-gradient(95deg, #fff 45%, #c4a9ff); }
+body { -webkit-font-smoothing: antialiased; background: var(--color-cloud); color: var(--color-ink); font-family: var(--font-ui), var(--font-poppins), "Nirmala UI", sans-serif; font-size: 16px; line-height: 1.6; }
+h1, h2, h3, h4, .hd { font-family: var(--font-ui), var(--font-poppins), "Nirmala UI", sans-serif; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
+.logo { display: inline-block; vertical-align: middle; white-space: nowrap; font-family: var(--font-logo), var(--font-poppins), sans-serif; font-weight: 700; line-height: 1.25; letter-spacing: -0.035em; background: linear-gradient(#e9f0f5, #e9f0f5); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.logo-light { background-image: linear-gradient(#e9f0f5, #e9f0f5); }
 @media (forced-colors: active) { .logo { background: none; color: CanvasText; } }
 /* Page titles and headline numbers use the landing page's typeface. */
-.wide, .big { font-family: var(--font-anek), var(--font-poppins), "Nirmala UI", sans-serif; font-weight: 500; letter-spacing: -.03em; line-height: 1; }
-.wide { padding-top: .06em; }
-.auth .wide { font-family: var(--font-poppins), "Nirmala UI", sans-serif; font-weight: 700; letter-spacing: -.022em; line-height: 1.25; padding: 0; }
+.wide, .big { font-family: var(--font-ui), var(--font-poppins), "Nirmala UI", sans-serif; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
 /* The slanted edge every photo and film shares inside the site. */
 .slant { clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); }
 @media (max-width: 639px) { .slant-sm { clip-path: none; } }
 /* Single-column pages sit on one white sheet; the action bar joins its bottom edge on a computer. */
-.page > div { background: #fff; border-radius: 22px; box-shadow: var(--shadow-card); }
+.page > div { background: #243850; border-radius: 12px; box-shadow: var(--shadow-card); }
 @media (min-width: 1024px) {
-  .page:has(+ .foot) { padding-bottom: 0; } .page:has(+ .foot) > div { border-radius: 22px 22px 0 0; padding-bottom: 28px; }
-  .page + .foot > div > div { background: #fff; border-radius: 0 0 22px 22px; padding: 0 40px 40px; }
+  .page:has(+ .foot) { padding-bottom: 0; } .page:has(+ .foot) > div { border-radius: 12px 12px 0 0; padding-bottom: 28px; }
+  .page + .foot > div > div { background: #243850; border-radius: 0 0 12px 12px; padding: 0 40px 40px; }
 }
 .h-hero { font-size: clamp(38px, min(4.9vw, 8.4vh), 74px); font-weight: 700; line-height: 1.05; letter-spacing: -0.035em; }
 .h-sec { font-size: clamp(32px, 3.9vw, 54px); line-height: 1.08; letter-spacing: -0.03em; }
@@ -53,27 +55,27 @@ button:disabled { cursor: not-allowed; opacity: .45; }
 :focus-visible { outline: 3px solid var(--color-phy); outline-offset: 2px; }
 /* The box around these inputs shows the focus, so the input itself must not draw a second one. */
 input.outline-none:focus-visible, .searchbox input:focus-visible { outline: none; }
-:has(> input.outline-none:focus) { box-shadow: 0 0 0 4px rgb(124 58 237 / .16); border-color: var(--color-violet); }
-.searchbox { display: flex; align-items: center; gap: 4px; background: #fff; border: 1.5px solid #d3d1db; border-radius: 999px; transition: border-color .15s, box-shadow .15s; }
-.searchbox:hover { border-color: #aeabbb; }
-.searchbox:has(input:focus) { border-color: var(--color-violet); box-shadow: 0 0 0 4px rgb(124 58 237 / .16); }
+:has(> input.outline-none:focus) { box-shadow: 0 0 0 4px rgb(255 105 61 / .16); border-color: var(--color-violet); }
+.searchbox { display: flex; align-items: center; gap: 4px; background: #243850; border: 1.5px solid var(--color-line); border-radius: 999px; transition: border-color .15s, box-shadow .15s; }
+.searchbox:hover { border-color: #b9c8d6; }
+.searchbox:has(input:focus) { border-color: var(--color-violet); box-shadow: 0 0 0 4px rgb(255 105 61 / .16); }
 .searchbox input { flex: 1; min-width: 0; height: 100%; background: transparent; }
 .num { font-variant-numeric: tabular-nums; }
 .noscroll { scrollbar-width: none; }
 .noscroll::-webkit-scrollbar { display: none; }
 .katex { font-size: 1.08em; }
 
-.field { width: 100%; border: 1.5px solid var(--color-line); border-radius: 12px; padding: 11px 15px; background: #fff; font-size: 15px; min-width: 0; }
+.field { width: 100%; border: 1.5px solid var(--color-line); border-radius: 12px; padding: 11px 15px; background: #243850; font-size: 15px; min-width: 0; }
 .field:focus { outline: none; border-color: var(--color-ink); }
 
 .wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 20px; }
 @media (min-width: 640px) { .wrap { padding-inline: 32px; } }
-.sheet { background: #fff; box-shadow: var(--shadow-card); border-radius: 20px; padding: 20px; min-width: 0; }
+.sheet { background: #243850; box-shadow: var(--shadow-card); border-radius: 12px; padding: 20px; min-width: 0; }
 @media (min-width: 640px) { .sheet { padding: 24px; } }
 /* Full-screen layer behind payment, submit and retry dialogs. */
-.layer { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; background: rgb(33 31 41 / .65); }
+.layer { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; background: rgb(23 44 69 / .65); }
 .layer > * { max-height: 92dvh; overflow-y: auto; }
-@media (min-width: 640px) { .layer { align-items: center; padding: 24px; } .layer > * { max-width: 520px; border-radius: 16px !important; } }
+@media (min-width: 640px) { .layer { align-items: center; padding: 24px; } .layer > * { max-width: 520px; border-radius: 10px !important; } }
 .cq { container-type: size; }
 
 @keyframes sheet { from { transform: translateY(100%); } }
@@ -89,43 +91,186 @@ input.outline-none:focus-visible, .searchbox input:focus-visible { outline: none
 
 /* Landing page */
 /* One flat colour from the film to the courses: no fades, no seams. */
-.lp-sky { background: #1c1333; }
-.lp main h1, .lp main h2 { font-family: var(--font-anek), var(--font-poppins), sans-serif; font-weight: 300; letter-spacing: -.032em; }
-.lp main h1 { font-size: clamp(50px, min(6.7vw, 13vh), 116px); line-height: .96; padding-bottom: .16em; margin-bottom: -.16em; }
-.lp main h2 { font-size: clamp(42px, min(5.2vw, 10vh), 84px); line-height: 1; padding-bottom: .14em; margin-bottom: -.14em; }
-.lp main h3 { font-family: var(--font-anek), var(--font-poppins), sans-serif; font-weight: 500; letter-spacing: -.02em; line-height: 1.02; }
-.lp .lead { font-size: clamp(17px, 1.35vw, 21px); line-height: 1.55; }
-.lp-film { position: absolute; inset: 0; background: #1c1333; overflow: hidden; }
-.lp-film video { position: absolute; top: 0; right: 0; width: 80%; height: 100%; }
-.lp-film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(28 19 51 / .8), rgb(28 19 51 / 0) 24%), linear-gradient(90deg, #1c1333 20%, rgb(28 19 51 / .86) 34%, rgb(28 19 51 / .25) 54%, rgb(28 19 51 / 0) 68%); }
-@media (max-width: 767px) { .lp-film video { width: 100%; height: 62%; } .lp-film::after { background: linear-gradient(180deg, rgb(28 19 51 / .7), rgb(28 19 51 / 0) 18%, rgb(28 19 51 / 0) 34%, #1c1333 60%); } }
-
-/* A doubt travelling between student and teacher. */
-.connect-plane { position: absolute; left: 0; top: 0; aspect-ratio: 4 / 3; offset-rotate: auto; opacity: 0; animation: connect-fly 1.15s cubic-bezier(.45,.05,.35,1) both; }
-.connect-live { animation: connect-flow .6s linear infinite; }
-.connect-dot { animation: connect-dot .8s ease-in-out infinite; }
-@keyframes connect-fly { 0% { offset-distance: 0%; opacity: 0; } 12%, 85% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
-@keyframes connect-flow { to { stroke-dashoffset: -24; } }
-@keyframes connect-dot { 50% { translate: 0 -4px; opacity: .4; } }
+/* One family across the page, on one scale: 72 / 44 / 24 / 18 / 16. */
+.lp main h1 { font-size: clamp(40px, min(4.9vw, 8.8vh), 72px); font-weight: 800; line-height: 1.08; letter-spacing: -.03em; }
+.lp main h2 { font-size: clamp(30px, 3vw, 44px); font-weight: 700; line-height: 1.15; letter-spacing: -.025em; }
+.lp main h3 { font-size: clamp(20px, 1.7vw, 24px); font-weight: 700; line-height: 1.3; letter-spacing: -.015em; }
+.lp .lead { font-size: clamp(16px, 1.2vw, 18px); line-height: 1.65; }
+/* The opening film fills the screen and the words sit straight on it. Nothing is laid over the picture; a fine edge on the letters helps them read. */
+.lp { background: var(--color-cloud); }
+.lp-film { position: absolute; top: 72px; right: 0; bottom: 0; left: 0; overflow: hidden; }
+.lp-film video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lp-panel { position: relative; width: 100%; max-width: 1760px; margin-inline: auto; padding: 0 48px 4vh; }
+.lp main .lp-panel h1 { font-size: clamp(40px, min(5.2vw, 9.4vh), 82px); line-height: 1.12; }
+.lp-mark { background: none; color: inherit; }
+.lp main .lp-panel h1, .lp main .lp-panel .lp-note { color: #fff; }
+.lp-note { margin-top: 22px; max-width: calc(7.3 * clamp(40px, min(5.2vw, 9.4vh), 82px)); color: #e9f0f5; font-size: clamp(16px, 1.3vw, 19px); font-weight: 600; line-height: 1.5; }
+.lp main .lp-panel .bg-gold, .lp main .lp-panel .ice-fill { font-size: 17px; font-weight: 700; }
+@media (max-width: 767px) { .lp-panel { padding: 0 20px 40px; } }
 
 /* Log in, for students and for every panel: a night sky with a violet glow at the horizon, and one form in the middle. */
-.auth { position: relative; isolation: isolate; overflow: hidden; min-height: 100dvh; display: grid; place-items: center; padding: 92px 20px 48px; color: #fff; background: radial-gradient(120% 62% at 72% 112%, #6b45c4 0%, #3a2378 38%, rgb(16 10 32 / 0) 100%), #08060f; }
-.auth-logo { position: absolute; top: 28px; left: 0; right: 0; width: max-content; margin: auto; z-index: 1; }
+.auth { position: relative; isolation: isolate; overflow: hidden; min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px 20px; color: #e9f0f5; background: var(--color-night); }
 .auth-form { position: relative; width: 100%; max-width: 480px; }
 .auth-form .px-5 { padding-inline: 0; }
 .auth-form .sticky { position: static; border: 0; background: none; margin-top: 24px; }
 .auth-form .sticky > div, .auth-form .pb-12 { padding-block: 0; }
-.auth-form header { padding-top: 0; }
-.auth-form .field, .auth-glass { background: rgb(255 255 255 / .07); border: 1px solid rgb(255 255 255 / .2); color: #fff; transition: border-color .15s, background-color .15s; }
-.auth-form .field { border-radius: 16px; min-height: 58px; padding: 14px 18px; font-size: 17px; }
+.auth-form header { position: fixed; top: 16px; left: 16px; z-index: 5; background: none; }
+.auth-form header > div { padding: 0; margin: 0; width: auto; max-width: none; }
+.auth-form .field, .auth-glass { background: rgb(255 255 255 / .07); border: 1px solid rgb(255 255 255 / .2); color: #e9f0f5; transition: border-color .15s, background-color .15s; }
+.auth-form .field { border-radius: 10px; min-height: 58px; padding: 14px 18px; font-size: 17px; }
 .auth-form .field::placeholder, .auth-glass input::placeholder { color: rgb(255 255 255 / .55); }
-.auth-form .field:focus, .auth-glass:focus-within, button.auth-glass:hover { border-color: #b79cff; background: rgb(255 255 255 / .11); }
-.auth-form input:-webkit-autofill { -webkit-text-fill-color: #fff; caret-color: #fff; transition: background-color 9999s; }
-.auth-form .bg-brand { min-height: 56px; border-radius: 16px; font-size: 17px; background: #7c4de0; }
-.auth-form .bg-brand:hover { background: #8b5cf0; }
+.auth-form .field:focus, .auth-glass:focus-within, button.auth-glass:hover { border-color: #ff693d; background: rgb(255 255 255 / .11); }
+.auth-form input:-webkit-autofill { -webkit-text-fill-color: #e9f0f5; caret-color: #e9f0f5; transition: background-color 9999s; }
+.auth-form .bg-brand { min-height: 56px; border-radius: 10px; font-size: 17px; background: var(--color-gold); color: #172c45; box-shadow: none; }
+.auth-form .bg-brand:hover { background: var(--color-gold2); }
 .auth-form .text-mute { color: rgb(255 255 255 / .72); }
 .auth-form .text-deep { color: #ffb0b6; }
 .auth-form .border-line { border-color: rgb(255 255 255 / .24); }
-.auth-form .border-ink { border-color: #fff; }
-.auth-form .border-brand { border-color: #b79cff; }
+.auth-form .border-ink { border-color: #e9f0f5; }
+.auth-form .border-brand { border-color: #ff693d; }
 .auth-form .bg-cloud { background: rgb(255 255 255 / .08); }
+
+/* Premium surface layer */
+/* A faint sheen down the headline, and champagne rather than flat yellow on the one main button. */
+.lp .bg-gold { box-shadow: none; }
+.lp .bg-gold:hover { filter: brightness(1.05); }
+::selection { background: #ff693d; color: #172c45; }
+.field { transition: border-color .15s, box-shadow .15s; }
+.field:focus { border-color: var(--color-violet); box-shadow: 0 0 0 4px rgb(255 105 61 / .14); }
+/* A soft violet light at the top of every working screen, so white cards have something to sit on. */
+.canvas { background: var(--color-cloud); }
+.glass { background: rgb(23 44 69 / .94); backdrop-filter: blur(14px) saturate(1.6); -webkit-backdrop-filter: blur(14px) saturate(1.6); }
+.night-panel { background: var(--color-night); color: #e9f0f5; }
+.rail { background: var(--color-night); }
+/* Only things that open something lift. */
+.lift { transition: translate .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
+.lift:hover { translate: 0 -4px; box-shadow: var(--shadow-lift); }
+/* The one orchestrated moment: the landing page opening. */
+@keyframes rise { from { opacity: 0; translate: 0 22px; } }
+.rise { animation: rise .8s cubic-bezier(.2,.8,.2,1) both; }
+
+/* Midnight Navy, Ice Blue, Tangerine. White on tangerine is hard to read, so anything filled with it carries navy text. */
+.bg-brand, .bg-violet, .bg-plum, .bg-gold, .auth-form .bg-brand { color: var(--color-ink); }
+
+/* Navy theme. Surfaces are a faint Ice Blue tint over Midnight Navy; nothing on screen is white. */
+html { color-scheme: dark; background: #172c45; }
+.bg-white { background-color: #243850; }
+.bg-ink, .bg-ink.text-white, .bg-ink .text-white { color: #172c45; }
+.bg-brand, .bg-violet, .bg-plum, .bg-gold, .auth-form .bg-brand { color: #172c45; }
+/* Paper stays light, so invoices and reports can still be printed. */
+@media print { :root { --color-ink: #172c45; --color-cloud: #e9f0f5; --color-mute: #172c45; --color-line: #b9c8d6; } html, body { background: #e9f0f5; } .bg-white, .sheet, .page > div { background: #e9f0f5; } }
+.bg-ok, .bg-ok.text-white, .bg-deep, .bg-deep.text-white { color: #172c45; }
+/* Filled tangerine blocks carry navy words, and navy panels stand off the navy page. */
+.bg-brand.text-white, .bg-brand .text-white, .bg-brand [class*="text-white/"] { color: #172c45; }
+.night-panel, .wrap .bg-night.rounded-3xl, .wrap .bg-night.rounded-3xl { background: #243850; }
+
+/* Ice Blue is the secondary colour: solid on second buttons, icons and chips, never a page background. */
+.lp .bg-white { border-color: rgb(233 240 245 / .26); }
+.lp .ice-fill { background: #e9f0f5; border-color: #e9f0f5; color: #172c45; }
+.lp .ice-fill:hover { background: #ff693d; border-color: #ff693d; }
+@media (max-width: 767px) { .lp main .lp-panel .bg-gold, .lp main .lp-panel .ice-fill { font-size: 16px; padding-inline: 26px !important; } }
+
+/* The closing screen fits one window under the 72px header. Its spacing and type follow the window height. */
+.lp-end { min-height: calc(100dvh - 72px); display: flex; flex-direction: column; }
+.lp-end > section { flex: 1; display: flex; align-items: center; }
+.lp-end > section > div { padding-block: clamp(14px, 3vh, 40px); }
+.lp .lp-end > section h2 { font-size: clamp(24px, min(3.4vw, 6vh), 48px); }
+.lp .lp-end > section .lead { margin: clamp(6px, 1.6vh, 20px) 0 clamp(10px, 3vh, 34px); font-size: clamp(14px, 2.2vh, 18px); }
+.lp-foot > div:first-child { padding-block: clamp(14px, 3.4vh, 56px); row-gap: clamp(12px, 2.4vh, 40px); font-size: clamp(13px, 1.9vh, 16px); }
+.lp-foot > div:first-child p { margin-top: clamp(6px, 1.4vh, 16px); }
+.lp-foot nav h2 { margin-bottom: clamp(4px, 1vh, 12px); font-size: inherit; }
+.lp-foot nav ul { gap: clamp(1px, .7vh, 8px); line-height: 1.45; }
+.lp-foot > div:last-child p { padding-block: clamp(8px, 1.6vh, 20px); font-size: clamp(11px, 1.6vh, 14px); }
+@media (max-width: 1023px) { .lp-foot > div:first-child > div p:first-of-type { display: none; } .lp-foot nav { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; } }
+@media (max-width: 639px) { .lp-foot > div:first-child { font-size: clamp(12px, 1.6vh, 14px); } .lp-end form { max-width: 100%; } }
+@media (max-height: 640px) { .lp-foot > div:first-child > div p { display: none; } }
+@media (max-width: 639px) { .lp-foot nav ul { line-height: 1.3; } .lp-foot > div:last-child p { line-height: 1.35; } }
+@media (max-height: 700px) and (max-width: 639px) { .lp-end > section .lead, .lp-foot > div:first-child > div { display: none; } .lp-end > section h2 br { display: none; } }
+
+/* Course cards are solid Ice Blue, so the colour tokens flip inside them. */
+.lp #courses article { --color-ink: #172c45; --color-mute: rgb(23 44 69 / .76); --color-line: rgb(23 44 69 / .18); background: #e9f0f5; border-color: #e9f0f5; color: #172c45; }
+.lp #courses article:hover { border-color: #ff693d; }
+.lp #courses article .bg-ink, .lp #courses article .bg-ink.text-white { color: #e9f0f5; }
+.lp #courses article h3 button:hover { color: #172c45; text-decoration: underline; text-decoration-color: #ff693d; text-underline-offset: 4px; }
+.lp #courses [role="tablist"] { background: #172c45; border: 1.5px solid #e9f0f5; }
+.lp #why .step { --color-ink: #172c45; --color-mute: rgb(23 44 69 / .76); background: #e9f0f5; color: #172c45; }
+
+/* The four things to try: one screen each, no boxes. Only what you can touch is a solid Ice Blue shape. */
+.lp .show-wrap { padding-block: clamp(20px, 3.5vh, 36px); }
+.lp main .show h2 { font-size: clamp(32px, min(4.2vw, 8vh), 60px); }
+.lp .solid { --color-mute: rgb(23 44 69 / .76); background: #e9f0f5; color: #172c45; transition: translate .2s, background-color .2s; }
+.lp button.solid:hover, .lp a.solid:hover { translate: 0 -3px; }
+.lp .solid.on { background: #ff693d; }
+.lp .rank .bg-white { background: transparent; border: 0; border-radius: 0; }
+.lp .rank .bg-white > div { padding-inline: 0; }
+.lp .rank .bg-white > div:first-child { padding-top: 0; }
+.lp .rank .border-t { border: 0; display: grid; gap: 8px; padding-top: 16px; }
+.lp .rank [role="checkbox"] { --color-ink: #172c45; --color-ok: #00754f; background: #e9f0f5; color: #172c45; border: 0; border-radius: 10px; padding-inline: 16px; min-height: clamp(40px, 6vh, 54px); transition: translate .2s; }
+.lp .rank [role="checkbox"]:hover { translate: 6px 0; }
+.lp .rank [role="img"] { height: clamp(90px, 18vh, 170px); }
+
+/* Arrival: words rise, pieces follow one after another, bars grow. Without script, or with less motion asked, all is simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  .lp .show.armed .show-words { opacity: 0; translate: 0 40px; }
+  .lp .show.armed .pop { opacity: 0; }
+  .lp .show.armed .rank [role="img"] > span:not(:last-child) { scale: 1 0; }
+  .lp .rank [role="img"] > span:not(:last-child) { transform-origin: bottom; transition: scale .7s cubic-bezier(.2,.8,.2,1) .4s, height .5s, background-color .5s; }
+  .lp .show.in .show-words { opacity: 1; translate: 0; transition: opacity .6s, translate .6s cubic-bezier(.2,.8,.2,1); }
+  .lp .show.in .pop { animation: pop .65s cubic-bezier(.2,.8,.2,1) calc(var(--i) * .13s + .15s) both; }
+  .lp .show.in .rank [role="img"] > span:not(:last-child) { scale: 1 1; }
+}
+@keyframes pop { from { opacity: 0; transform: translateY(34px) scale(.96); } to { opacity: 1; transform: none; } }
+
+/* Behind the hero words: part of one true circle from the left edge, ringed in Tangerine. Its reach follows the headline's size. */
+.lp-circle { position: absolute; --r: calc(6.7 * clamp(40px, min(5.2vw, 9.4vh), 82px) + 190px + max(0px, (100% - 1760px) / 2)); width: calc(2 * var(--r)); height: calc(2 * var(--r)); left: calc(-1 * var(--r)); top: calc(50% + 36px - var(--r)); border-radius: 50%; background: #172c45; box-shadow: 0 0 0 20px #ff693d; outline: 2px solid #ff693d; outline-offset: 46px; pointer-events: none; }
+/* On a phone the words sit low, so the same circle rises from the bottom. */
+@media (max-width: 767px) {
+  .lp-circle { display: none; }
+  .lp-panel { z-index: 1; padding-top: 8px; }
+  .lp-panel::before { content: ""; position: absolute; z-index: -1; top: -64px; left: 50%; width: 260vw; aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: #172c45; box-shadow: 0 0 0 12px #ff693d; outline: 2px solid #ff693d; outline-offset: 26px; }
+}
+/* Closing screen on a wide window: words and mark stand together in the middle, not at opposite edges. */
+@media (min-width: 1024px) { .lp .lp-end > section > div { padding-left: max(48px, calc(50% - 500px)); } .lp .lp-end > section svg { right: auto; left: calc(50% + 40px); } }
+/* Wide window: the film sits a little to the right, so the student is clear of the circle. The strip it leaves is under the navy. */
+@media (min-width: 768px) { .lp .lp-film video { left: 9%; } }
+/* Words on a Tangerine fill are white. */
+.bg-brand, .bg-violet, .bg-plum, .bg-gold, .auth-form .bg-brand, .bg-brand.text-ink, .bg-gold.text-ink, .bg-brand.text-white, .bg-brand .text-white, .bg-brand [class*="text-white/"], .lp .solid.on, .lp .ice-fill:hover, .lp #why .step b.bg-brand { color: #fff; }
+.lp .solid.on b { color: #fff; }
+::selection { color: #fff; }
+.lp .lp-foot > div:last-child { border-top: 0; }
+/* Student app: an Ice Blue page with navy words. Cards and other navy surfaces on it take the light words back. */
+.app-ice.canvas { --color-ink: #172c45; --color-mute: rgb(23 44 69 / .74); --color-line: rgb(23 44 69 / .16); --color-cloud: rgb(23 44 69 / .07); --color-ok: #00754f; --color-deep: #b4232c; background: #e9f0f5; color: #172c45; }
+.app-ice.canvas .page, .app-ice.canvas .foot { background: transparent; border-color: transparent; }
+.app-ice.canvas :is(.bg-white:not(.foot), .bg-night:not(main header), .night-panel, article.border-line, footer, .field, .rail, .bg-\[\#2e425a\], .bg-\[\#243850\]) { --color-ink: #e9f0f5; --color-mute: rgb(233 240 245 / .74); --color-line: rgb(233 240 245 / .16); --color-cloud: #243850; --color-ok: #3fd49b; --color-deep: #ff8f96; color: #e9f0f5; }
+.app-ice.canvas :is(.bg-white:not(.foot), article.border-line, footer, .field) { background-color: #172c45; }
+.app-ice.canvas .bg-ink, .app-ice.canvas .bg-ink.text-white { color: #e9f0f5; }
+.app-ice.canvas :is(.bg-white:not(.foot), .bg-night:not(main header), .night-panel, article.border-line, footer, .field, .rail, .bg-\[\#2e425a\], .bg-\[\#243850\]) .bg-ink { color: #172c45; }
+.app-ice.canvas article.border-line button.bg-night { background-color: #e9f0f5; color: #172c45; }
+/* On the Ice page a page's title and its single column sit straight on the page: no navy band, no navy sheet. */
+.app-ice.canvas main header.bg-night { --color-mute: rgb(23 44 69 / .74); background: transparent; color: #172c45; }
+.app-ice.canvas main header.bg-night [class*="text-white"] { color: var(--color-mute); }
+.app-ice.canvas main header.bg-night button[aria-label="Back"] { background: transparent; border: 1px solid rgb(23 44 69 / .3); color: #172c45; }
+.app-ice.canvas .page > div, .app-ice.canvas .page + .foot > div > div { background: transparent; box-shadow: none; }
+.app-ice.canvas .sheet { --color-ink: #e9f0f5; --color-mute: rgb(233 240 245 / .74); --color-line: rgb(233 240 245 / .16); --color-cloud: #243850; --color-ok: #3fd49b; --color-deep: #ff8f96; background: #172c45; color: #e9f0f5; }
+.app-ice.canvas .bg-deep { color: #fff; border-color: #b4232c; }
+/* On a wide screen a page's one action is button-sized, at the left under its content, not a bar across the page. */
+@media (min-width: 1024px) {
+  .app-ice.canvas .foot button, .app-ice.canvas .foot a { width: auto; min-width: 220px; padding-inline: 40px; border-radius: 999px; }
+  .app-ice.canvas main > :has(+ .foot) { padding-bottom: 24px; flex: none; }
+}
+.app-ice.canvas .bg-\[\#3fd49b\] { color: #172c45; }
+/* A pale fill (right, wrong, notice) always carries navy words, whatever surface it sits on. */
+:is(.bg-\[\#e9f8f1\], .bg-\[\#fff0f0\], .bg-\[\#d8f2e6\], .bg-\[\#fbdcdd\], .bg-\[\#d5e2ec\], .bg-\[\#b9c8d6\], .bg-\[\#3fd49b\]):not(#_) { --color-ink: #172c45; --color-mute: rgb(23 44 69 / .76); --color-line: rgb(23 44 69 / .2); --color-ok: #00754f; --color-deep: #b4232c; color: #172c45; }
+:is(.bg-\[\#e9f8f1\], .bg-\[\#fff0f0\], .bg-\[\#d8f2e6\], .bg-\[\#fbdcdd\], .bg-\[\#d5e2ec\], .bg-\[\#b9c8d6\]):not(#_) * { color: #172c45; }
+/* A sideways row of course cards. */
+.scroll-row { display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-block: 4px; }
+.scroll-row::-webkit-scrollbar { display: none; }
+.scroll-row > * { scroll-snap-align: start; }
+@media (min-width: 640px) { .scroll-row { grid-auto-columns: 46%; } }
+@media (min-width: 1024px) { .scroll-row { grid-auto-columns: calc((100% - 60px) / 3.2); } }
+/* Tighter corners on every card and box. Pills and circles (rounded-full) are not touched. */
+@theme { --radius-xl: 8px; --radius-2xl: 10px; --radius-3xl: 12px; }
+/* Text boxes are white with navy words. */
+.app-ice.canvas .field:not(#_) { --color-ink: #172c45; --color-mute: rgb(23 44 69 / .7); --color-line: rgb(23 44 69 / .22); background-color: #fff; color: #172c45; }
+.app-ice.canvas .field:not(#_)::placeholder { color: rgb(23 44 69 / .6); }
+.app-ice.canvas .field:not(#_):focus { border-color: #ff693d; }

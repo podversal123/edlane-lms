@@ -8,10 +8,10 @@ import { useDB } from "@/lib/store";
 
 export const cx = (...a: (string | number | false | null | undefined)[]) => a.filter(Boolean).join(" ");
 export const SUB: Record<Subject, { bg: string; fg: string; hex: string; hi: string }> = {
-  Physics: { bg: "bg-phy", fg: "text-white", hex: "#6838c8", hi: "भौतिकी" },
-  Chemistry: { bg: "bg-che", fg: "text-white", hex: "#565463", hi: "रसायन" },
-  Maths: { bg: "bg-mat", fg: "text-ink", hex: "#a78bfa", hi: "गणित" },
-  Biology: { bg: "bg-bio", fg: "text-white", hex: "#9333a8", hi: "जीव विज्ञान" },
+  Physics: { bg: "bg-phy", fg: "text-white", hex: "#ff693d", hi: "भौतिकी" },
+  Chemistry: { bg: "bg-che", fg: "text-white", hex: "#e9f0f5", hi: "रसायन" },
+  Maths: { bg: "bg-mat", fg: "text-ink", hex: "#ff693d", hi: "गणित" },
+  Biology: { bg: "bg-bio", fg: "text-white", hex: "#e9f0f5", hi: "जीव विज्ञान" },
 };
 
 /* ---------- Brand ---------- */
@@ -31,7 +31,7 @@ export function Bubble({ on, tone = "ink", children, size = 34 }: { on?: boolean
     </span>
   );
 }
-export function BubbleRow({ value, total, size = 12, color = "#26242e", label }: { value: number; total: number; size?: number; color?: string; label?: string }) {
+export function BubbleRow({ value, total, size = 12, color = "#e9f0f5", label }: { value: number; total: number; size?: number; color?: string; label?: string }) {
   return (
     <span className="inline-flex flex-wrap gap-[5px]" role="img" aria-label={label ?? `${value} of ${total}`}>
       {Array.from({ length: total }, (_, i) => <span key={i} className="rounded-full border-2" style={{ width: size, height: size, borderColor: color, background: i < value ? color : "transparent" }} />)}
@@ -40,13 +40,13 @@ export function BubbleRow({ value, total, size = 12, color = "#26242e", label }:
 }
 
 /* ---------- Basics ---------- */
-type BtnP = ButtonHTMLAttributes<HTMLButtonElement> & { kind?: "main" | "ink" | "line" | "ghost" | "white"; small?: boolean; full?: boolean };
+type BtnP = ButtonHTMLAttributes<HTMLButtonElement> & { kind?: "main" | "ink" | "line" | "ghost" | "white" | "gold"; small?: boolean; full?: boolean };
 export function Btn({ kind = "ink", small, full, className, ...p }: BtnP) {
-  const k = { main: "bg-brand text-white hover:bg-brand2", ink: "bg-night text-white hover:bg-night2", line: "border border-[#c9c3d8] bg-white text-ink hover:border-night", ghost: "hover:bg-cloud", white: "bg-white text-ink hover:bg-cloud" }[kind];
-  return <button type="button" {...p} className={cx("inline-flex items-center justify-center gap-2 rounded-xl font-semibold leading-tight transition-colors", small ? "px-3.5 py-1.5 text-sm min-h-9" : "px-6 py-2.5 text-[15px] min-h-12", full && "w-full", k, className)} />;
+  const k = { main: "bg-brand text-white hover:bg-brand2", gold: "bg-gold text-ink hover:bg-gold2", ink: "bg-night text-white hover:bg-night2", line: "border border-line bg-white text-ink hover:border-night", ghost: "hover:bg-cloud", white: "bg-white text-ink hover:bg-cloud" }[kind];
+  return <button type="button" {...p} className={cx("inline-flex items-center justify-center gap-2 rounded-xl font-semibold leading-tight transition-[color,background-color,border-color,box-shadow,scale] active:scale-[.98]", small ? "px-3.5 py-1.5 text-sm min-h-9" : "px-6 py-2.5 text-[15px] min-h-12", full && "w-full", k, className)} />;
 }
 export function Tag({ tone = "grey", children }: { tone?: "grey" | "ok" | "bad" | "warn" | "blue" | "live"; children: ReactNode }) {
-  const k = { grey: "bg-[#e9e9ec] text-ink", ok: "bg-[#d8f2e6] text-[#005c3d]", bad: "bg-[#fbdcdd] text-deep", warn: "bg-[#e4daff] text-[#4b4857]", blue: "bg-[#e8defd] text-[#5b21b6]", live: "bg-violet text-white" }[tone];
+  const k = { grey: "bg-[#2e425a] text-ink", ok: "bg-[#d8f2e6] text-[#005c3d]", bad: "bg-[#fbdcdd] text-deep", warn: "bg-[#2e425a] text-ink", blue: "bg-[#2e425a] text-[#ff693d]", live: "bg-violet text-white" }[tone];
   return <span className={cx("inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[13px] font-semibold leading-snug whitespace-nowrap", k)}>{children}</span>;
 }
 export function Field({ label, hint, error, children }: { label: string; hint?: string; error?: string; children: ReactNode }) {
@@ -65,7 +65,7 @@ export function Modal({ title, onClose, children, wide }: { title: string; onClo
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => { const d = ref.current!; if (!d.open) d.showModal(); }, []);
   return (
-    <dialog ref={ref} onClose={onClose} onClick={e => { if (e.target === ref.current) ref.current?.close(); }} aria-label={title} className={cx("m-auto rounded-2xl p-0 w-[calc(100%-24px)] backdrop:bg-ink/60 open:a-pop", wide ? "max-w-3xl" : "max-w-lg")}>
+    <dialog ref={ref} onClose={onClose} onClick={e => { if (e.target === ref.current) ref.current?.close(); }} aria-label={title} className={cx("m-auto rounded-2xl p-0 w-[calc(100%-24px)] backdrop:bg-[#172c45]/60 open:a-pop", wide ? "max-w-3xl" : "max-w-lg")}>
       <div className="p-5 sm:p-6"><div className="flex items-start justify-between gap-4 mb-4"><h2 className="text-2xl">{title}</h2><button type="button" aria-label="Close" onClick={() => ref.current?.close()} className="size-10 -m-1.5 grid place-items-center rounded-full hover:bg-cloud"><X size={22} /></button></div>{children}</div>
     </dialog>
   );
@@ -87,7 +87,7 @@ export const photo = (name: string) => PHOTO[name] && `/p/${PHOTO[name]}.jpg`;
 export function Avatar({ name, size = 40, className }: { name: string; size?: number; className?: string }) {
   const src = photo(name);
   if (src) return <img src={src} alt={name} width={size} height={size} className={cx("rounded-full object-cover shrink-0", className)} style={{ width: size, height: size }} />;
-  const h = [...name].reduce((a, c) => (a * 33 + c.charCodeAt(0)) >>> 0, 5), c = [["#e8defd", "#5b21b6"], ["#ede7fd", "#5b21b6"], ["#dff5eb", "#00694a"], ["#ebe9f1", "#4b4857"], ["#f3e4f8", "#7a2790"]][h % 5];
+  const h = [...name].reduce((a, c) => (a * 33 + c.charCodeAt(0)) >>> 0, 5), c = [["#2e425a", "#ff693d"], ["#2e425a", "#ff693d"], ["#dff5eb", "#00694a"], ["#2e425a", "#e9f0f5"], ["#2e425a", "#ff693d"]][h % 5];
   return <span role="img" aria-label={name} className={cx("rounded-full shrink-0 inline-grid place-items-center font-semibold", className)} style={{ width: size, height: size, background: c[0], color: c[1], fontSize: size * .36 }}>{name.split(" ").map(x => x[0]).slice(0, 2).join("")}</span>;
 }
 export function SubjectArt({ subject, className }: { subject: Subject | "Talk"; className?: string }) {
@@ -104,7 +104,7 @@ export function SubjectArt({ subject, className }: { subject: Subject | "Talk"; 
 }
 
 /* ---------- Charts ---------- */
-export function Columns({ data, fmt = String, color = "#6838c8", h = 170, title }: { data: { k: string; v: number }[]; fmt?: (n: number) => string; color?: string; h?: number; title: string }) {
+export function Columns({ data, fmt = String, color = "#ff693d", h = 170, title }: { data: { k: string; v: number }[]; fmt?: (n: number) => string; color?: string; h?: number; title: string }) {
   const [on, setOn] = useState<number | null>(null);
   const max = Math.max(1, ...data.map(d => d.v)), top = data.findIndex(d => d.v === max);
   return (
@@ -123,18 +123,18 @@ export function Columns({ data, fmt = String, color = "#6838c8", h = 170, title 
 }
 export function Bars({ data, fmt = String }: { data: { k: string; v: number; color?: string; note?: string }[]; fmt?: (n: number) => string }) {
   const max = Math.max(1, ...data.map(d => d.v));
-  return <div className="grid gap-3">{data.map(d => <div key={d.k} title={d.note ?? `${d.k}: ${fmt(d.v)}`}><div className="flex justify-between gap-3"><span>{d.k}</span><span className="font-semibold num">{fmt(d.v)}</span></div><div className="h-2.5 mt-1 bg-cloud rounded-r"><div className="h-full rounded-r" style={{ width: `${Math.max(0, d.v) / max * 100}%`, background: d.color ?? "#6838c8" }} /></div></div>)}</div>;
+  return <div className="grid gap-3">{data.map(d => <div key={d.k} title={d.note ?? `${d.k}: ${fmt(d.v)}`}><div className="flex justify-between gap-3"><span>{d.k}</span><span className="font-semibold num">{fmt(d.v)}</span></div><div className="h-2.5 mt-1 bg-cloud rounded-r"><div className="h-full rounded-r" style={{ width: `${Math.max(0, d.v) / max * 100}%`, background: d.color ?? "#ff693d" }} /></div></div>)}</div>;
 }
-export function Trend({ points, color = "#6838c8", label, fmt = String }: { points: { k: string; v: number }[]; color?: string; label: string; fmt?: (n: number) => string }) {
+export function Trend({ points, color = "#ff693d", label, fmt = String }: { points: { k: string; v: number }[]; color?: string; label: string; fmt?: (n: number) => string }) {
   const [i, setI] = useState<number | null>(null); const id = useId();
   const W = 600, H = 150, max = Math.max(1, ...points.map(p => p.v)) * 1.1, x = (n: number) => 6 + n / Math.max(1, points.length - 1) * (W - 12), y = (v: number) => H - 6 - v / max * (H - 16);
   const d = points.map((p, n) => `${n ? "L" : "M"}${x(n)} ${y(p.v)}`).join(""), at = i ?? points.length - 1, p = points[at];
   return (
     <figure aria-labelledby={id}><figcaption id={id} className="flex justify-between gap-3 mb-1"><span className="text-mute">{label}</span><span className="font-semibold num">{p.k}: {fmt(p.v)}</span></figcaption>
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto block" onMouseLeave={() => setI(null)} onMouseMove={e => { const r = e.currentTarget.getBoundingClientRect(); setI(Math.max(0, Math.min(points.length - 1, Math.round((e.clientX - r.left) / r.width * (points.length - 1))))); }}>
-        {[.25, .5, .75, 1].map(g => <line key={g} x1="0" x2={W} y1={(H - 6) * g} y2={(H - 6) * g} stroke="#ececef" />)}
+        {[.25, .5, .75, 1].map(g => <line key={g} x1="0" x2={W} y1={(H - 6) * g} y2={(H - 6) * g} stroke="#dce6ee" />)}
         <path d={`${d}L${x(points.length - 1)} ${H - 6}L6 ${H - 6}Z`} fill={color} opacity=".1" /><path d={d} fill="none" stroke={color} strokeWidth="2.5" strokeLinejoin="round" />
-        {i !== null && <line x1={x(at)} x2={x(at)} y1="0" y2={H} stroke="#5f5d6b" />}<circle cx={x(at)} cy={y(p.v)} r="6" fill={color} stroke="#fff" strokeWidth="2" />
+        {i !== null && <line x1={x(at)} x2={x(at)} y1="0" y2={H} stroke="#e9f0f5" />}<circle cx={x(at)} cy={y(p.v)} r="6" fill={color} stroke="#172c45" strokeWidth="2" />
       </svg>
     </figure>
   );

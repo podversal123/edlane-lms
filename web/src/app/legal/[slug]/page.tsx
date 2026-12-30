@@ -10,5 +10,5 @@ const DOCS: Record<string, [string, [string, string][]]> = {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> { return { title: DOCS[(await params).slug]?.[0] }; }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const doc = DOCS[(await params).slug]; if (!doc) notFound();
-  return <main className="max-w-2xl mx-auto px-5 py-10"><Link href="/"><Logo /></Link><h1 className="wide text-5xl mt-12 mb-4">{doc[0]}</h1><p className="bg-[#efedf4] rounded-xl p-4 mb-8">Placeholder text for the prototype. The client&apos;s lawyer must supply the final version before launch.</p>{doc[1].map(([h, t]) => <section key={h} className="mb-6"><h2 className="text-2xl mb-1">{h}</h2><p className="text-lg">{t}</p></section>)}</main>;
+  return <main className="max-w-2xl mx-auto px-5 py-10"><Link href="/"><Logo /></Link><h1 className="wide text-5xl mt-12 mb-4">{doc[0]}</h1><p className="bg-[#2e425a] rounded-xl p-4 mb-8">Placeholder text for the prototype. The client&apos;s lawyer must supply the final version before launch.</p>{doc[1].map(([h, t]) => <section key={h} className="mb-6"><h2 className="text-2xl mb-1">{h}</h2><p className="text-lg">{t}</p></section>)}</main>;
 }

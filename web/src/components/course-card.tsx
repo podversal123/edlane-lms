@@ -1,5 +1,4 @@
 "use client";
-import { CalendarDays, Languages, Users } from "lucide-react";
 import type { Course, Subject } from "@/lib/seed";
 import { inr } from "@/lib/store";
 import { courseTint, Thumb } from "./board";
@@ -13,15 +12,14 @@ export const Cover = ({ c, className }: { c: Course; className?: string }) => <s
 type P = { c: Course; has?: boolean; open: () => void; buy: () => void; L?: (en: string, hi: string) => string };
 export function CourseCard({ c, has, open, buy, L = en => en }: P) {
   return (
-    <article className="flex flex-col rounded-[24px] bg-white shadow-card p-2.5">
-      <button onClick={open} aria-label={c.title} className="block w-full"><Cover c={c} className="aspect-[16/10] w-full rounded-[16px]" /></button>
-      <div className="px-3 sm:px-4 pt-4 pb-3 flex flex-col flex-1">
-        <div className="flex justify-between gap-3"><span className="text-brand font-medium">{c.exam}</span><span className="bg-cloud rounded-md px-2.5 text-[13px] leading-6">{c.lang}</span></div>
-        <h3 className="text-lg mt-1"><button onClick={open} className="text-left hover:text-brand">{c.title}</button></h3>
-        <ul className="text-mute text-sm grid gap-1.5 mt-3 mb-5"><li className="flex items-center gap-2"><Users size={16} />{c.subjects.join(", ")}</li><li className="flex items-center gap-2"><CalendarDays size={16} />{L("Valid until", "मान्य")} {c.validity}</li><li className="flex items-center gap-2"><Languages size={16} />{L("Live and recorded classes", "लाइव और रिकॉर्डेड क्लास")}</li></ul>
-        <div className="mt-auto flex items-end justify-between gap-3">
-          <p className="num leading-tight">{c.price ? <><span className="big text-[28px]">{inr(c.price)}</span> <s className="text-mute text-sm">{inr(c.mrp)}</s><br /><span className="text-ok font-medium text-sm">{offPct(c)}% {L("off", "छूट")}</span></> : <span className="text-xl font-semibold text-ok">{L("Free", "मुफ़्त")}</span>}</p>
-          <Btn small kind={has ? "line" : "main"} className="!min-h-10 !px-5" onClick={has ? open : buy}>{has ? L("Continue", "जारी रखें") : c.price ? L("Buy now", "अभी खरीदें") : L("Start free", "मुफ़्त शुरू करें")}</Btn>
+    <article className="lift flex flex-col rounded-3xl overflow-hidden bg-white shadow-card">
+      <button onClick={open} aria-label={c.title} className="block w-full"><span className="relative block aspect-[16/9] w-full overflow-hidden"><Thumb lecture={{ subject: c.subjects[0], teacher: TEACHER[c.subjects[0]], title: c.exam }} tint={courseTint(c.id)} /></span></button>
+      <div className="p-5 flex flex-col flex-1">
+        <h3 className="text-xl leading-snug"><button onClick={open} className="text-left hover:underline underline-offset-4">{c.title}</button></h3>
+        <p className="text-mute text-[15px] mt-2">{L(`${c.subjects.join(", ")} in ${c.lang}`, `${c.subjects.join(", ")}, ${c.lang} में`)}<br />{L(`Live and recorded, till ${c.validity}`, `लाइव और रिकॉर्डेड, ${c.validity} तक`)}</p>
+        <div className="mt-auto pt-5 flex items-center justify-between gap-3">
+          <p className="num flex items-baseline gap-2 flex-wrap">{c.price ? <><span className="big text-[26px]">{inr(c.price)}</span><s className="text-mute text-sm">{inr(c.mrp)}</s><span className="text-ok font-semibold text-sm">{offPct(c)}% {L("off", "छूट")}</span></> : <span className="text-xl font-semibold text-ok">{L("Free", "मुफ़्त")}</span>}</p>
+          <Btn small kind={has ? "line" : "main"} className="!min-h-10 !px-5 !rounded-full shrink-0" onClick={has ? open : buy}>{has ? L("Continue", "जारी रखें") : c.price ? L("Buy now", "अभी खरीदें") : L("Start free", "मुफ़्त शुरू करें")}</Btn>
         </div>
       </div>
     </article>

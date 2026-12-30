@@ -51,7 +51,7 @@ export function Login() {
   const send = () => /^[6-9]\d{9}$/.test(ph) ? n.go("otp", { ph }) : setErr(L("Enter a 10-digit Indian mobile number.", "10 अंकों का मोबाइल नंबर लिखें।"));
   const google = () => { set(s => ({ me: { ...s.me, loggedIn: true, onboarded: true } })); n.reset("home"); };
   return (
-    <form onSubmit={e => { e.preventDefault(); send(); }}><h1 className="wide text-[40px] sm:text-5xl text-center">{join ? L("Sign up", "साइन अप") : L("Login", "लॉग इन")}</h1><p className="text-mute text-center text-lg mt-3 mb-9">{L("No password. We send a code by SMS.", "पासवर्ड नहीं चाहिए। SMS पर कोड आएगा।")}</p>
+    <form onSubmit={e => { e.preventDefault(); send(); }}><h1 className="wide text-[40px] sm:text-5xl text-center mb-9">{join ? L("Sign up", "साइन अप") : L("Login", "लॉग इन")}</h1>
       <div className="flex items-baseline justify-between mb-2"><label className="font-semibold text-lg" htmlFor="ph">{L("Mobile number", "मोबाइल नंबर")}</label><button type="button" className="text-mute hover:!text-white" onClick={() => { setPh("9000000011"); setErr(""); }}>{L("Use the sample number", "सैंपल नंबर भरें")}</button></div>
       <div className="auth-glass flex items-center rounded-2xl text-lg"><span className="pl-5 pr-3 font-semibold">+91</span><input id="ph" value={ph} onChange={e => { setPh(e.target.value.replace(/\D/g, "").slice(0, 10)); setErr(""); }} inputMode="numeric" autoComplete="tel-national" className="flex-1 min-w-0 h-14 pr-4 bg-transparent outline-none num tracking-wide" placeholder={L("Enter your mobile number", "मोबाइल नंबर लिखें")} /></div>
       {err && <p role="alert" className="text-deep font-semibold mt-2">{err}</p>}

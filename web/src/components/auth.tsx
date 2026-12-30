@@ -1,9 +1,8 @@
 "use client";
-import Link from "next/link";
 import { useEffect, useRef, type ReactNode } from "react";
-import { cx, Logo } from "./ui";
+import { cx } from "./ui";
 
-const TINT = ["255,255,255", "255,255,255", "214,200,255", "255,205,232", "176,205,255"];
+const TINT = ["255,255,255", "255,255,255", "233,240,245", "255,190,170", "176,205,255"];
 /** A night sky: small dots and a few four-point stars that twinkle and drift slowly. */
 function Stars() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -33,7 +32,7 @@ function Stars() {
 
 /** Every log-in screen, for students and for the panels: one form in the middle of the sky. */
 export function AuthPage({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cx("auth", className)}><Stars /><Link href="/" className="auth-logo"><Logo light size={28} /></Link><div className="auth-form">{children}</div></div>;
+  return <div className={cx("auth", className)}><Stars /><div className="auth-form">{children}</div></div>;
 }
 export function OrGoogle({ or, label, onClick }: { or: string; label: string; onClick: () => void }) {
   return <><div className="flex items-center gap-4 my-6 text-white/65"><span className="h-px flex-1 bg-white/20" />{or}<span className="h-px flex-1 bg-white/20" /></div>
