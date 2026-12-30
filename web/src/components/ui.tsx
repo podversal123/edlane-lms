@@ -82,7 +82,7 @@ export function Toaster({ inside }: { inside?: boolean }) {
 
 /* ---------- Illustrations ---------- */
 /** Stock portraits stand in for sample people; everyone else gets initials. */
-const PHOTO: Record<string, string> = { "Neha Verma": "neha", "Imran Qureshi": "imran", "Kavita Rao": "kavita", "Farah Khan": "farah", "Aarav Sharma": "aarav", "Rohan Gupta": "rohan", "Sneha Patil": "sneha", "Priya Nair": "priya", "Ritu Malhotra": "ritu", "Samuel Dsouza": "samuel" };
+const PHOTO: Record<string, string> = { "Neha Verma": "neha", "Imran Qureshi": "imran", "Kavita Rao": "kavita", "Farah Khan": "farah", "Aarav Sharma": "aarav", "Rohan Gupta": "rohan", "Sneha Patil": "sneha", "Priya Nair": "priya", "Ritu Malhotra": "ritu", "Samuel Dsouza": "samuel", "Ananya Das": "ananya", "Vikram Yadav": "vikram", "Meera Iyer": "meera", "Arjun Reddy": "arjun", "Zoya Ansari": "zoya", "Pooja Kumari": "pooja", "Dev Mishra": "dev", "Kabir Singh": "kabir", "Harsh Jain": "harsh", "Ishita Bose": "ishita" };
 export const photo = (name: string) => PHOTO[name] && `/p/${PHOTO[name]}.jpg`;
 export function Avatar({ name, size = 40, className }: { name: string; size?: number; className?: string }) {
   const src = photo(name);

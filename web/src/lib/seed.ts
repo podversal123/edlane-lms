@@ -19,6 +19,13 @@ export type Counsellor = { id: string; name: string; focus: string; langs: strin
 export type Session = { id: string; counsellorId: string; student: string; at: number; mins: number; fee: number; topic: string; status: "upcoming" | "live" | "done" | "cancelled"; refunded?: boolean; joined?: boolean; note: string; actions: { text: string; done: boolean }[]; shared?: boolean; followUp?: string };
 export type Slot = { day: number; time: string; subject: Subject; teacher: string; batch: string };
 
+// ---- Friends. People are student ids, so a change of name never breaks a friendship.
+export type Friend = { from: string; to: string; status: "pending" | "accepted"; at: number };
+/** `room` is "dm:<id>:<id>" for two friends, or a group id. */
+export type Msg = { id: string; room: string; by: string; text: string; at: number };
+export type Group = { id: string; name: string; subject: Subject; owner: string; members: string[] };
+export type Report = { id: string; by: string; about: string; reason: string; text?: string; msgId?: string; at: number; done?: "dismissed" | "blocked" };
+
 const MIN = 60e3, DAY = 864e5;
 const S = (...a: [number, string, string[]][]): Seg[] => a.map(([t, title, tex]) => ({ t, title, tex }));
 
@@ -118,6 +125,20 @@ export function seed() {
       { id: "lv5", title: "Periodic trends", subject: "Chemistry", teacher: "Imran Qureshi", batch: "JEE 2028 A", at: now - 3 * DAY, mins: 55, status: "ended", joined: false },
       { id: "lv6", title: "Limits revision", subject: "Maths", teacher: "Kavita Rao", batch: "JEE 2028 A", at: now - 5 * DAY, mins: 60, status: "ended", joined: true },
     ] as Live[],
+    friends: [
+      { from: "s1", to: "s3", status: "accepted", at: now - 9 * DAY },
+      { from: "s6", to: "s1", status: "accepted", at: now - 4 * DAY },
+      { from: "s4", to: "s1", status: "pending", at: now - 40 * MIN },
+    ] as Friend[],
+    groups: [{ id: "g1", name: "Mechanics practice", subject: "Physics", owner: "s3", members: ["s3", "s1", "s6"] }] as Group[],
+    messages: [
+      { id: "ms1", room: "dm:s1:s3", by: "s3", text: "Did you finish the inclined plane lecture?", at: now - 5 * 36e5 },
+      { id: "ms2", room: "dm:s1:s3", by: "s1", text: "Yes. Question 1 of the mock makes sense now.", at: now - 4 * 36e5 },
+      { id: "ms3", room: "dm:s1:s3", by: "s3", text: "Let us take the mechanics test together on Sunday.", at: now - 25 * MIN },
+      { id: "ms4", room: "g1", by: "s6", text: "Why is acceleration g sin θ and not g cos θ?", at: now - 2 * 36e5 },
+      { id: "ms5", room: "g1", by: "s3", text: "cos θ is the part pressing into the plane. Only sin θ pulls the block along it.", at: now - 110 * MIN },
+    ] as Msg[],
+    seen: {} as Record<string, number>, blocks: [] as string[], reports: [] as Report[],
     chat: [{ by: "Priya Nair", text: "Good evening" }, { by: "Rohan Gupta", text: "Is this for the chapter test?" }] as { by: string; text: string }[],
     hands: ["Rohan Gupta"] as string[], muted: [] as string[], removed: [] as string[],
     counsellors: [

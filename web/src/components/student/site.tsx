@@ -1,8 +1,8 @@
 "use client";
-import { ArrowLeft, Bell, BookOpen, ChevronDown, CircleHelp, House, ListChecks, Play, RefreshCw, Search, Settings2, ShoppingCart, User, WifiOff, Wrench, X } from "lucide-react";
+import { ArrowLeft, Bell, BookOpen, ChevronDown, CircleHelp, House, ListChecks, Play, RefreshCw, Search, Settings2, ShoppingCart, User, Users, WifiOff, Wrench, X } from "lucide-react";
 import Link from "next/link";
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { clock, forMe, notify, resetDemo, set, useDB, useReady } from "@/lib/store";
+import { clock, forMe, friendAlerts, notify, resetDemo, set, useDB, useReady } from "@/lib/store";
 import { Avatar, Btn, cx, Logo, Modal, Switch, toast, Toaster } from "../ui";
 import { AuthPage } from "../auth";
 import { Clip, clipOf } from "../board";
@@ -13,6 +13,7 @@ import * as Me from "./me";
 import * as Start from "./start";
 import * as Exam from "./exam";
 import * as Talk from "./counselling";
+import * as Pals from "./friends";
 
 type P = Record<string, string>;
 type Ctx = { s: string; p: P; go: (s: string, p?: P) => void; back: () => void; reset: (s: string, p?: P) => void; swap: (s: string, p?: P) => void; offline: boolean; setOffline: (v: boolean) => void };
@@ -27,12 +28,13 @@ const SCREENS: Record<string, () => ReactNode> = {
   tests: Exam.Tests, testinfo: Exam.TestInfo, test: Exam.TakeTest, result: Exam.Result, solutions: Exam.Solutions, mistakes: Exam.MistakeBook, simulator: Exam.Simulator,
   counselling: Talk.Counselling, counsellor: Talk.CounsellorDetail, session: Talk.SessionDetail, call: Talk.Call,
   doubts: Me.Doubts, ask: Me.Ask, doubt: Me.DoubtDetail, progress: Me.Progress, attendance: Me.Attendance, profile: Me.Profile, edit: Me.Edit, devices: Me.Devices, help: Me.Help, notifications: Me.Notifications,
+  friends: Pals.Friends, chat: Pals.Chat,
 };
 const TABS = [["home", House, "Home", "होम"], ["catalogue", BookOpen, "Courses", "कोर्स"], ["tests", ListChecks, "Tests", "टेस्ट"], ["doubts", CircleHelp, "Doubts", "सवाल"], ["profile", User, "Profile", "प्रोफ़ाइल"]] as const;
-const NAV = [["home", "Home", "होम"], ["learn", "My learning", "मेरी पढ़ाई"], ["tests", "Tests", "टेस्ट"], ["doubts", "Doubts", "सवाल"], ["counselling", "Counselling", "काउंसलिंग"]] as const;
+const NAV = [["home", "Home", "होम"], ["learn", "My learning", "मेरी पढ़ाई"], ["tests", "Tests", "टेस्ट"], ["doubts", "Doubts", "सवाल"], ["friends", "Friends", "दोस्त"], ["counselling", "Counselling", "काउंसलिंग"]] as const;
 /** Screens that take the whole window, without the site header. */
 const SOLO = ["splash", "onboarding", "test", "call"], AUTH = ["language", "login", "otp"];
-const WIDE = ["home", "catalogue", "course", "learn", "player", "live", "tests", "result", "counselling", "progress", "mistakes", "doubts", "profile", "simulator"];
+const WIDE = ["home", "catalogue", "course", "learn", "player", "live", "tests", "result", "counselling", "progress", "mistakes", "doubts", "profile", "simulator", "friends"];
 const WORKS_OFFLINE = ["splash", "language", "onboarding", "test"];
 
 const older = (a: string, b: string) => { const x = a.split(".").map(Number), y = b.split(".").map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) < (y[i] || 0); return false; };
@@ -92,7 +94,7 @@ function Site({ start, params, bare }: { start?: string; params: P; bare?: boole
         {chrome && <Header unread={notifs.some(n => !n.read)} />}
         {auth ? <AuthPage className="flex-1">{body}</AuthPage>
           : <main className={cx("flex-1 flex flex-col", solo && "min-h-dvh bg-white")}>{body}</main>}
-        {chrome && !["player", "live"].includes(top.s) && <Footer className={tab ? "max-lg:pb-24" : ""} />}
+        {chrome && !["player", "live", "chat"].includes(top.s) && <Footer className={tab ? "max-lg:pb-24" : ""} />}
         {tab && chrome && (
           <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 flex border-t border-line bg-white text-ink pb-2 pt-2" aria-label="Main">
             {TABS.map(([k, I, en, hi]) => <button key={k} onClick={() => nav.reset(k)} aria-current={top.s === k ? "page" : undefined} className={cx("flex-1 flex flex-col items-center text-xs font-medium gap-1", top.s === k ? "text-brand" : "text-mute")}><I size={21} />{L(en, hi)}</button>)}
@@ -114,6 +116,7 @@ function Header({ unread }: { unread: boolean }) {
   // A menu never outlives the page it was opened on, and scrolling the page puts it away.
   useEffect(() => { setOpen(""); const f = () => setOpen(""); addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f); }, [at]);
   const go = (s: string, p?: P) => { setOpen(""); n.reset(s, p); }, exams = [...new Set(d.courses.filter(c => c.published).map(c => c.exam))];
+  const alerts = friendAlerts(d);
   const icon = "relative size-10 grid place-items-center rounded-lg hover:bg-white/10 shrink-0";
   return (
     <header className="sticky top-0 z-50 bg-night text-white border-b border-white/10 shadow-[0_12px_30px_-18px_rgb(23_44_69/.8)]">
@@ -124,10 +127,11 @@ function Header({ unread }: { unread: boolean }) {
         <nav aria-label="Site" className="hidden xl:flex">{NAV.map(([k, en, hi]) => <button key={k} onClick={() => go(k)} aria-current={n.s === k ? "page" : undefined} className={cx("relative px-2.5 h-10 font-medium rounded-lg whitespace-nowrap", n.s === k ? "text-white after:absolute after:inset-x-2.5 after:-bottom-[14px] after:h-1 after:rounded-t after:bg-lilac" : "text-white/75 hover:text-white")}>{L(en, hi)}</button>)}</nav>
         <LectureSearch />
         <button role="switch" aria-checked={d.me.lang === "hi"} aria-label="Hindi" onClick={() => set(s => ({ me: { ...s.me, lang: s.me.lang === "hi" ? "en" : "hi" } }))} className="h-10 px-2.5 rounded-lg hover:bg-white/10 font-medium shrink-0 max-sm:hidden">{d.me.lang === "hi" ? "English" : "हिन्दी"}</button>
+        <button aria-label={L("Friends", "दोस्त") + (alerts ? ` (${alerts})` : "")} onClick={() => go("friends")} className={icon}><Users size={21} />{alerts > 0 && <span className="absolute top-0 right-0 bg-lilac text-night rounded-full min-w-[18px] h-[18px] px-1 text-[11px] grid place-items-center font-semibold num">{alerts}</span>}</button>
         <button aria-label={L("Cart", "कार्ट")} onClick={() => n.go("cart")} className={icon}><ShoppingCart size={21} />{d.cart.length > 0 && <span className="absolute top-0 right-0 bg-lilac text-night rounded-full size-[18px] text-[11px] grid place-items-center font-semibold">{d.cart.length}</span>}</button>
         <button aria-label={L("Notifications", "सूचनाएँ")} onClick={() => n.go("notifications")} className={icon}><Bell size={21} />{unread && <span className="absolute top-2 right-2 size-2.5 bg-lilac rounded-full border-2 border-night" />}</button>
         <div data-menu className="relative shrink-0"><button aria-label={L("Account", "खाता")} aria-expanded={open === "me"} onClick={() => setOpen(open === "me" ? "" : "me")} className={icon}><User size={22} /></button>
-          {open === "me" && <div className="a-pop absolute right-0 top-12 w-64 bg-white text-ink border border-line rounded-xl shadow-pop p-2"><div className="px-3 py-2.5 border-b border-line mb-1.5"><b className="font-semibold block">{d.me.name}</b><span className="text-mute text-sm">{d.me.exam}</span></div>{([["learn", "My learning", "मेरी पढ़ाई"], ["mistakes", "Mistake Book", "गलती की कॉपी"], ["progress", "Progress", "प्रगति"], ["counselling", "Counselling", "काउंसलिंग"], ["orders", "Orders", "ऑर्डर"], ["profile", "Profile and settings", "प्रोफ़ाइल"]] as const).map(([k, en, hi]) => <button key={k} onClick={() => go(k)} className="block w-full text-left px-3 py-2 rounded-lg hover:bg-cloud">{L(en, hi)}</button>)}<button onClick={() => { set(s => ({ me: { ...s.me, loggedIn: false } })); go("login"); }} className="block w-full text-left px-3 py-2 rounded-lg hover:bg-cloud text-brand font-medium">{L("Sign out", "साइन आउट")}</button></div>}</div>
+          {open === "me" && <div className="a-pop absolute right-0 top-12 w-64 bg-white text-ink border border-line rounded-xl shadow-pop p-2"><div className="px-3 py-2.5 border-b border-line mb-1.5"><b className="font-semibold block">{d.me.name}</b><span className="text-mute text-sm">{d.me.exam}</span></div>{([["learn", "My learning", "मेरी पढ़ाई"], ["mistakes", "Mistake Book", "गलती की कॉपी"], ["progress", "Progress", "प्रगति"], ["friends", "Friends and groups", "दोस्त और ग्रुप"], ["counselling", "Counselling", "काउंसलिंग"], ["orders", "Orders", "ऑर्डर"], ["profile", "Profile and settings", "प्रोफ़ाइल"]] as const).map(([k, en, hi]) => <button key={k} onClick={() => go(k)} className="block w-full text-left px-3 py-2 rounded-lg hover:bg-cloud">{L(en, hi)}</button>)}<button onClick={() => { set(s => ({ me: { ...s.me, loggedIn: false } })); go("login"); }} className="block w-full text-left px-3 py-2 rounded-lg hover:bg-cloud text-brand font-medium">{L("Sign out", "साइन आउट")}</button></div>}</div>
       </div>
     </header>
   );

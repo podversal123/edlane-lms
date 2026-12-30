@@ -2,10 +2,10 @@
 import { useEffect, useState } from "react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { seed, type Attempt, type DB, type Counsellor, type Notif, type Order, type Question, type Session, type Test } from "./seed";
+import { seed, type Attempt, type DB, type Counsellor, type Msg, type Notif, type Person, type Report, type Subject, type Order, type Question, type Session, type Test } from "./seed";
 
 // The only place prototype state lives. Each helper below maps to one future API call.
-export const useDB = create<DB>()(persist(() => seed(), { name: "lms-prototype-v1", version: 2, migrate: () => seed() }));
+export const useDB = create<DB>()(persist(() => seed(), { name: "lms-prototype-v1", version: 3, migrate: () => seed() }));
 export const db = () => useDB.getState();
 export const set = (p: Partial<DB> | ((s: DB) => Partial<DB>)) => useDB.setState(p);
 export const uid = (p = "x") => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
@@ -146,3 +146,74 @@ export function batchAttendance(d: DB) {
 }
 /** A test with an opening date stays locked until that day starts. */
 export const opensLater = (t: Test) => /^\d{4}-\d\d-\d\d$/.test(t.when) && t.when > dayKey(Date.now());
+
+// ---- Friends and discussion. Every rule is checked here, not in the screens, so the API can copy them.
+export const MSG_LIMIT = 500, GROUP_LIMIT = 8;
+/** Students are often minors, so phone numbers and links never pass between them. */
+export const clean = (text: string) => text.trim().slice(0, MSG_LIMIT)
+  .replace(/(?<!\d)(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?!\d)/g, "[number hidden]")
+  .replace(/(?:https?:\/\/|www\.)\S+|\b[\w-]+\.(?:com|in|net|org|me|io|co)\b\S*/gi, "[link hidden]");
+export const dmRoom = (a: string, b: string) => "dm:" + [a, b].sort().join(":");
+export const linkWith = (d: Pick<DB, "friends" | "me">, id: string) => d.friends.find(f => (f.from === d.me.id && f.to === id) || (f.to === d.me.id && f.from === id));
+/** Who I can see: classmates from my own batches, not blocked by me or by the institute. */
+export function classmates(d: DB): Person[] {
+  const mine = new Set([...(d.students.find(s => s.id === d.me.id)?.batches ?? []), ...d.courses.filter(c => d.enrolled.includes(c.id)).map(c => c.batch)]);
+  return d.students.filter(s => s.id !== d.me.id && !s.blocked && !d.blocks.includes(s.id) && s.batches.some(b => mine.has(b)));
+}
+export const friendsOf = (d: DB) => d.students.filter(s => !s.blocked && !d.blocks.includes(s.id) && linkWith(d, s.id)?.status === "accepted");
+export const incoming = (d: DB) => d.friends.filter(f => f.to === d.me.id && f.status === "pending" && !d.students.find(s => s.id === f.from)?.blocked);
+export const roomMessages = (d: DB, room: string) => d.messages.filter(m => m.room === room && !d.blocks.includes(m.by));
+export const unreadIn = (d: DB, room: string) => roomMessages(d, room).filter(m => m.by !== d.me.id && m.at > (d.seen[room] ?? 0)).length;
+export const myRooms = (d: DB) => [...friendsOf(d).map(f => dmRoom(d.me.id, f.id)), ...d.groups.filter(g => g.members.includes(d.me.id)).map(g => g.id)];
+/** Requests waiting for me plus messages I have not opened. */
+export const friendAlerts = (d: DB) => incoming(d).length + myRooms(d).reduce((n, r) => n + unreadIn(d, r), 0);
+export const markSeen = (room: string) => set(s => ({ seen: { ...s.seen, [room]: Date.now() } }));
+export function canPost(d: DB, room: string) {
+  const g = d.groups.find(x => x.id === room);
+  return g ? g.members.includes(d.me.id) : friendsOf(d).some(f => dmRoom(d.me.id, f.id) === room);
+}
+
+// The other students are sample data, so the prototype answers for them after a short wait. Remove when the backend starts.
+const SAMPLE_REPLIES = ["Good point. Let me try that question again.", "I was stuck there too. Watch that part of the lecture once more.", "Shall we do the test together this evening?"];
+const later = (ms: number, f: () => void) => { setTimeout(f, ms); };
+const nameOf = (id: string) => db().students.find(s => s.id === id)?.name ?? "A student";
+
+export function sendRequest(to: string) {
+  const d = db();
+  if (linkWith(d, to) || !classmates(d).some(s => s.id === to)) return;
+  set({ friends: [...d.friends, { from: d.me.id, to, status: "pending", at: Date.now() }] });
+  later(4000, () => {
+    if (linkWith(db(), to)?.status !== "pending") return;
+    acceptRequest(to);
+    notify({ title: nameOf(to) + " accepted your friend request", body: "You can chat now.", to: "me", go: ["chat", { id: dmRoom(db().me.id, to) }] });
+  });
+}
+export const acceptRequest = (other: string) => set(s => ({ friends: s.friends.map(f => (f.from === other && f.to === s.me.id) || (f.to === other && f.from === s.me.id) ? { ...f, status: "accepted", at: Date.now() } : f) }));
+/** Declines a request, cancels mine, or ends a friendship. */
+export const removeFriend = (other: string) => set(s => ({ friends: s.friends.filter(f => !((f.from === other && f.to === s.me.id) || (f.to === other && f.from === s.me.id))) }));
+export function blockStudent(other: string) { removeFriend(other); set(s => ({ blocks: [...new Set([...s.blocks, other])] })); }
+export const unblockStudent = (other: string) => set(s => ({ blocks: s.blocks.filter(x => x !== other) }));
+
+export function sendMessage(room: string, text: string) {
+  const d = db(), t = clean(text);
+  if (!t || !canPost(d, room)) return false;
+  const msg = (by: string, body: string): Msg => ({ id: uid("ms"), room, by, text: body, at: Date.now() });
+  set({ messages: [...d.messages, msg(d.me.id, t)], seen: { ...d.seen, [room]: Date.now() } });
+  const others = d.groups.find(g => g.id === room)?.members ?? room.split(":").slice(1);
+  const by = others.find(id => id !== d.me.id && !d.blocks.includes(id) && !d.students.find(s => s.id === id)?.blocked);
+  if (by) later(3000, () => { if (canPost(db(), room)) set(s => ({ messages: [...s.messages, msg(by, SAMPLE_REPLIES[s.messages.length % SAMPLE_REPLIES.length])] })); });
+  return true;
+}
+export function createGroup(name: string, subject: Subject, members: string[]) {
+  const d = db(), ok = new Set(friendsOf(d).map(f => f.id)), id = uid("g");
+  set({ groups: [...d.groups, { id, name: clean(name).slice(0, 40), subject, owner: d.me.id, members: [d.me.id, ...members.filter(m => ok.has(m)).slice(0, GROUP_LIMIT - 1)] }] });
+  return id;
+}
+/** The group closes when nobody is left in it. */
+export const leaveGroup = (id: string) => set(s => ({ groups: s.groups.map(g => g.id === id ? { ...g, members: g.members.filter(m => m !== s.me.id), owner: g.owner === s.me.id ? g.members.find(m => m !== s.me.id) ?? "" : g.owner } : g).filter(g => g.members.length) }));
+
+export const reportStudent = (about: string, reason: string, m?: Msg) => set(s => ({ reports: [{ id: uid("rp"), by: s.me.id, about, reason, text: m?.text, msgId: m?.id, at: Date.now() }, ...s.reports] }));
+export function closeReport(r: Report, done: "dismissed" | "blocked") {
+  set(s => ({ reports: s.reports.map(x => x.id === r.id ? { ...x, done } : x), ...(done === "blocked" ? { students: s.students.map(x => x.id === r.about ? { ...x, blocked: true } : x), messages: s.messages.filter(x => x.id !== r.msgId) } : {}) }));
+  audit("Admin", (done === "blocked" ? "Blocked student after a report: " : "Dismissed a report about ") + nameOf(r.about));
+}

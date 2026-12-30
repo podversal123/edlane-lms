@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useDB, useReady } from "@/lib/store";
-import { Activity, BadgeCheck, Bell, BookOpen, CalendarDays, ChartColumn, ChevronsUpDown, ClipboardCheck, Clock, Database, DatabaseBackup, Eye, EyeOff, FileText, FileUp, GraduationCap, Headset, House, Image as ImageIcon, KeyRound, LibraryBig, ListChecks, ListOrdered, LogOut, MessageCircleQuestion, PanelLeft, PanelLeftClose, PanelLeftOpen, Radio, ReceiptIndianRupee, ScrollText, Search, Settings2, SquarePen, TicketPercent, TrendingUp, Upload, Users, Video, Wrench, X } from "lucide-react";
+import { Activity, BadgeCheck, Bell, BookOpen, CalendarDays, ChartColumn, ChevronsUpDown, ClipboardCheck, Clock, Database, DatabaseBackup, Eye, EyeOff, FileText, FileUp, GraduationCap, Headset, House, Image as ImageIcon, KeyRound, LibraryBig, ListChecks, ListOrdered, LogOut, MessageCircleQuestion, PanelLeft, PanelLeftClose, PanelLeftOpen, Radio, ReceiptIndianRupee, ScrollText, Search, Settings2, ShieldAlert, SquarePen, TicketPercent, TrendingUp, Upload, Users, Video, Wrench, X } from "lucide-react";
 import { AuthPage, OrGoogle } from "../auth";
 import { Avatar, Btn, cx, Empty, Field, Logo, Toaster } from "../ui";
 
@@ -11,14 +11,14 @@ export type Item = { k: string; label: string; el: () => ReactNode; group?: stri
 const THEME = { teacher: { bg: "bg-phy", name: "Teacher", who: "Neha Verma", id: "neha@example.com" }, counsellor: { bg: "bg-bio", name: "Counsellor", who: "Ritu Malhotra", id: "ritu@example.com" }, admin: { bg: "bg-brand", name: "Admin", who: "Admin desk", id: "admin@example.com" }, "super-admin": { bg: "bg-ink", name: "Super Admin", who: "Platform owner", id: "owner@example.com" } };
 export type Role = keyof typeof THEME;
 
-const ICON: Record<string, typeof House> = { Today: House, Overview: House, Platform: House, Doubts: MessageCircleQuestion, "Stuck map": ChartColumn, "Live classes": Radio, "Upload lecture": Video, "Upload PDF": FileText, "My lectures": LibraryBig, "Chapter order": ListOrdered, "Question bank": Database, "New question": SquarePen, "Import questions": FileUp, "Build a test": ClipboardCheck, Performance: TrendingUp, Sessions: CalendarDays, "Session room": Headset, "Availability and fee": Clock, Students: Users, "Follow-ups": ListChecks, "Content approval": BadgeCheck, Teachers: GraduationCap, Counselling: Headset, "Import people": FileUp, Courses: BookOpen, Timetable: CalendarDays, Coupons: TicketPercent, Banners: ImageIcon, Orders: ReceiptIndianRupee, Reports: TrendingUp, Notifications: Bell, "Roles and permissions": KeyRound, Settings: Settings2, "App and maintenance": Wrench, "System health": Activity, "Audit log": ScrollText, Backups: DatabaseBackup };
+const ICON: Record<string, typeof House> = { Today: House, Overview: House, Platform: House, Doubts: MessageCircleQuestion, "Stuck map": ChartColumn, "Live classes": Radio, "Upload lecture": Video, "Upload PDF": FileText, "My lectures": LibraryBig, "Chapter order": ListOrdered, "Question bank": Database, "New question": SquarePen, "Import questions": FileUp, "Build a test": ClipboardCheck, Performance: TrendingUp, Sessions: CalendarDays, "Session room": Headset, "Availability and fee": Clock, Students: Users, "Follow-ups": ListChecks, "Content approval": BadgeCheck, Teachers: GraduationCap, Counselling: Headset, "Import people": FileUp, Courses: BookOpen, Timetable: CalendarDays, Coupons: TicketPercent, Banners: ImageIcon, Orders: ReceiptIndianRupee, Reports: TrendingUp, Notifications: Bell, "Roles and permissions": KeyRound, Settings: Settings2, "App and maintenance": Wrench, "System health": Activity, "Audit log": ScrollText, Backups: DatabaseBackup, "Safety reports": ShieldAlert };
 const PLACES = [["/student?s=home", "Student website", "Learn, test, ask"], ["/teacher", "Teacher panel", "Upload, teach, reply"], ["/counsellor", "Counsellor panel", "Sessions and plans"], ["/admin", "Admin panel", "People, sales, approvals"], ["/super-admin", "Super Admin panel", "Permissions and health"]] as const;
 
 /** Work that is waiting, shown as a number beside the menu item. */
 function useWaiting(role: Role): Record<string, number> {
   const d = useDB();
   if (role === "teacher") return { doubts: d.doubts.filter(x => !x.replies.length).length, live: d.lives.filter(l => l.status === "live" && l.teacher === THEME.teacher.who).length };
-  if (role === "admin") return { approvals: [...d.lectures, ...d.pdfs].filter(x => x.status === "pending").length };
+  if (role === "admin") return { approvals: [...d.lectures, ...d.pdfs].filter(x => x.status === "pending").length, safety: d.reports.filter(r => !r.done).length };
   if (role === "counsellor") return { sessions: d.sessions.filter(s => s.counsellorId === "co1" && (s.status === "upcoming" || s.status === "live")).length };
   return {};
 }
