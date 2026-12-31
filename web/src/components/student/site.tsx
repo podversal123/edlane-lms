@@ -5,7 +5,7 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState, type R
 import { clock, forMe, friendAlerts, notify, resetDemo, set, useDB, useReady } from "@/lib/store";
 import { Avatar, Btn, cx, Logo, Modal, Switch, toast, Toaster } from "../ui";
 import { AuthPage } from "../auth";
-import { Clip, clipOf } from "../board";
+import { Clip, Thumb } from "../board";
 import { Footer } from "../footer";
 import * as Buy from "./buy";
 import * as Learn from "./learn";
@@ -159,7 +159,7 @@ function LectureSearch() {
         </form>
         {on && k.length > 1 && <div id="hits" role={rows.length ? "listbox" : undefined} aria-label={L("Results", "नतीजे")} className="a-pop absolute right-0 left-0 sm:left-auto sm:w-[max(100%,420px)] max-sm:inset-x-3 top-[52px] max-sm:top-[68px] bg-white text-ink border border-line rounded-2xl shadow-pop p-2 max-h-[70dvh] overflow-y-auto">
           {hits.length > 0 && <p className="px-3 pt-2 pb-1 text-sm text-mute">{L("Opens at the exact minute", "ठीक उसी मिनट पर खुलेगा")}</p>}
-          {hits.map(({ l, s }, x) => <button key={l.id + s.t} {...row(x)}><img src={`/v/${clipOf(l.teacher).v}.jpg`} alt="" className="w-16 h-10 object-cover shrink-0 rounded-md" style={{ objectPosition: clipOf(l.teacher).x }} /><span className="flex-1 min-w-0"><span className="font-medium block truncate">{mark(s.title)}</span><span className="text-mute text-sm block truncate">{mark(l.title)}, {l.teacher}</span></span><span className="num font-semibold text-sm text-brand bg-[#2e425a] rounded-md px-2 py-1 flex items-center gap-1"><Play size={10} fill="currentColor" />{clock(s.t)}</span></button>)}
+          {hits.map(({ l, s }, x) => <button key={l.id + s.t} {...row(x)}><span className="relative w-16 h-10 overflow-hidden shrink-0 rounded-md"><Thumb lecture={l} /></span><span className="flex-1 min-w-0"><span className="font-medium block truncate">{mark(s.title)}</span><span className="text-mute text-sm block truncate">{mark(l.title)}, {l.teacher}</span></span><span className="num font-semibold text-sm text-brand bg-[#2e425a] rounded-md px-2 py-1 flex items-center gap-1"><Play size={10} fill="currentColor" />{clock(s.t)}</span></button>)}
           {cs.length > 0 && <p className="px-3 pt-3 pb-1 text-sm text-mute">{L("Courses", "कोर्स")}</p>}{cs.map((c, y) => <button key={c.id} {...row(hits.length + y)}><span className="size-8 rounded-lg bg-[#2e425a] text-violet grid place-items-center shrink-0"><BookOpen size={16} /></span><span className="font-medium truncate">{mark(c.title)}</span></button>)}
           {!rows.length && <p className="px-3 py-4 text-mute">{L("Nothing found. Try a chapter name.", "कुछ नहीं मिला। अध्याय का नाम लिखें।")}</p>}
         </div>}

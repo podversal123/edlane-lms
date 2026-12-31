@@ -6,7 +6,7 @@ import { Btn, cx } from "./ui";
 
 export const TEACHER: Record<Subject, string> = { Physics: "Neha Verma", Chemistry: "Imran Qureshi", Maths: "Kavita Rao", Biology: "Farah Khan" };
 export const offPct = (c: Course) => Math.round((1 - c.price / c.mrp) * 100);
-/** The course art: the course colour, the lead teacher's photo, the course name. */
+/** The course art: the course colour and the course name. */
 export const Cover = ({ c, className }: { c: Course; className?: string }) => <span className={cx("relative block overflow-hidden", className)}><Thumb lecture={{ subject: c.subjects[0], teacher: TEACHER[c.subjects[0]], title: c.title }} tint={courseTint(c.id)} /></span>;
 
 type P = { c: Course; has?: boolean; open: () => void; buy: () => void; L?: (en: string, hi: string) => string };

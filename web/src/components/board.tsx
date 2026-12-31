@@ -46,15 +46,18 @@ export function Board({ lecture, sec, teacher = true, play = true }: { lecture: 
   );
 }
 
+/** Rings behind card and banner art. No photos here: with four sample teachers the same face filled every list. */
+export const Rings = () => <span aria-hidden className="absolute -right-[18%] top-1/2 -translate-y-1/2 h-[150%] aspect-square rounded-full border border-white/15 pointer-events-none"><span className="absolute inset-[14%] rounded-full border border-white/15" /><span className="absolute inset-[29%] rounded-full bg-white/10" /></span>;
+
 export function Thumb({ lecture, title = lecture.title, tint }: { lecture: Pick<L, "subject" | "teacher" | "title"> & { segs?: Lecture["segs"] }; title?: string; tint?: Tint }) {
   // Each lecture takes its own colour, so a row from one subject does not come out all the same.
-  const c = clipOf(lecture.teacher), id = (lecture as { id?: string }).id, t = tint ?? (id ? spread(id) : TINT[lecture.subject]), f = formula(lecture.segs);
+  const id = (lecture as { id?: string }).id, t = tint ?? (id ? spread(id) : TINT[lecture.subject]), f = formula(lecture.segs);
   return (
     <span className="cq absolute inset-0 overflow-hidden text-white text-left block" style={{ background: t }}>
-      <img src={`/v/${c.v}.jpg`} alt="" loading="lazy" className="slant absolute right-0 top-0 h-full w-[52%] object-cover" style={{ objectPosition: c.x }} />
-      {f ? <span className="absolute left-[6cqw] top-[24cqh] whitespace-nowrap" style={{ fontSize: Math.min(9.5, 82 / Math.max(6, wide(f))) + "cqw" }}><Tex>{`$${f}$`}</Tex></span>
-        : <span className="big absolute left-[6cqw] top-[8cqw] w-[45cqw] line-clamp-4" style={{ fontSize: "9.4cqw", lineHeight: 1 }}>{title}</span>}
-      <span className="absolute left-[6cqw] bottom-[5cqw] font-medium" style={{ fontSize: "5cqw" }}>{lecture.subject}</span>
+      <Rings />
+      {f ? <span className="absolute left-[7cqw] top-[22cqh] whitespace-nowrap" style={{ fontSize: Math.min(12, 110 / Math.max(6, wide(f))) + "cqw" }}><Tex>{`$${f}$`}</Tex></span>
+        : <span className="big absolute left-[7cqw] top-[8cqw] w-[72cqw] line-clamp-3" style={{ fontSize: "10cqw", lineHeight: 1.05 }}>{title}</span>}
+      <span className="absolute left-[7cqw] bottom-[5cqw] font-medium" style={{ fontSize: "5.5cqw" }}>{lecture.subject}</span>
     </span>
   );
 }
