@@ -6,7 +6,7 @@ import { cx, Tex } from "./ui";
 
 type L = Pick<Lecture, "segs" | "subject" | "teacher" | "dur"> & { title?: string; chapter?: string };
 /** Stock footage standing in for each sample teacher until real recordings exist. `x` keeps the face in a narrow crop. */
-const CLIP: Record<string, { v: string; x: string }> = { "Neha Verma": { v: "neha", x: "47%" }, "Imran Qureshi": { v: "imran", x: "53%" }, "Kavita Rao": { v: "kavita", x: "12%" }, "Farah Khan": { v: "farah", x: "36%" } };
+const CLIP: Record<string, { v: string; x: string }> = { "Neha Verma": { v: "neha", x: "50%" }, "Imran Qureshi": { v: "imran", x: "30%" }, "Kavita Rao": { v: "kavita", x: "10%" }, "Farah Khan": { v: "farah", x: "70%" } };
 /** Banner art is the one place with many colours; the rest of the site stays purple and grey. */
 const ART = { purple: "#6a35cf", pink: "#b8246f", orange: "#b5500c", blue: "#2357c5", teal: "#0d746b", green: "#2b7a38" } as const;
 type Tint = string;

@@ -229,7 +229,7 @@ html { color-scheme: dark; background: #172c45; }
 @media (max-width: 1023px) {
   .lp-circle { display: none; }
   .lp-film { position: relative; top: auto; width: 100%; aspect-ratio: 5 / 4; max-height: 55svh; flex: none; }
-  .lp .lp-film video { object-position: 58% 30% !important; }
+  .lp .lp-film video { object-position: 75% 50% !important; }
   .lp-panel { padding-top: 20px; }
   .lp main .lp-panel .lp-mark { color: #ff693d; }
   /* The number box stands clear of the closing headline, also on short screens where the line between them is hidden. */
@@ -238,7 +238,7 @@ html { color-scheme: dark; background: #172c45; }
 /* Closing screen on a wide window: words and mark stand together in the middle, not at opposite edges. */
 @media (min-width: 1024px) { .lp .lp-end > section > div { padding-left: max(48px, calc(50% - 500px)); } .lp .lp-end > section svg { right: auto; left: calc(50% + 40px); } }
 /* Wide window: the film sits a little to the right, so the student is clear of the circle. The strip it leaves is under the navy. */
-@media (min-width: 1024px) { .lp .lp-film video { left: 9%; } }
+@media (min-width: 1024px) { .lp .lp-film video { left: 30%; width: 70%; } }
 /* Words on a Tangerine fill are white. */
 .bg-brand, .bg-violet, .bg-plum, .bg-gold, .auth-form .bg-brand, .bg-brand.text-ink, .bg-gold.text-ink, .bg-brand.text-white, .bg-brand .text-white, .bg-brand [class*="text-white/"], .lp .solid.on, .lp .ice-fill:hover, .lp #why .step b.bg-brand { color: #fff; }
 .lp .solid.on b { color: #fff; }

@@ -19,7 +19,7 @@ export function Footer({ className, publicOnly }: { className?: string; publicOn
         <div><Logo light /><p className="mt-4 text-white/75 max-w-[34ch]">{publicOnly ? "Live classes, tests and doubts" : "Live classes, tests, doubts and counselling"} for JEE, NEET and Boards, in Hindi and English.</p><p suppressHydrationWarning className="mt-5 text-white/75">{st.supportPhone}<br />{st.supportEmail}</p></div>
         <nav aria-label="Footer" className="grid grid-cols-2 sm:grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-8">{shown.map(([h, ls]) => <div key={h}><h2 className="font-semibold mb-3">{h}</h2><ul className="grid gap-2">{ls.map(([l, u]) => <li key={u}><Link href={u} className="text-white/75 hover:text-white">{l}</Link></li>)}</ul></div>)}</nav>
       </div>
-      <div className="border-t border-white/15"><p className="wrap py-5 text-sm text-white/65">Working prototype. People, scores and orders are sample data. Photos and videos are stock footage from Mixkit, Pexels, Burst and Unsplash; the people shown are not our teachers or students.</p></div>
+      <div className="border-t border-white/15"><p className="wrap py-5 text-sm text-white/65">Working prototype. People, scores and orders are sample data. Photos and videos are stock footage from Pexels; the people shown are not our teachers or students.</p></div>
     </footer>
   );
 }

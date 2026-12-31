@@ -23,7 +23,7 @@ Before a meeting press **Restart** in `/demo`, or **Reset sample data** under De
 
 Theme: purple `#6d28d9` with greys (`#211f29`, `#f5f5f7`), set in `src/app/globals.css`. Red is only for wrong answers and errors. Text font Poppins, logo font Unbounded.
 
-Photos and videos in `public/p` and `public/v` are stock from Mixkit, Pexels, Burst and Unsplash. Replace them with the real teachers before launch.
+Photos and videos in `public/p` and `public/v` are stock from Pexels, filmed in India (teachers and students shown are not real staff). Replace them with the real teachers before launch.
 
 Friends and study groups are at `/student?s=friends`; reports from chat land in `/admin/safety`. Other students are sample data and answer automatically.
 

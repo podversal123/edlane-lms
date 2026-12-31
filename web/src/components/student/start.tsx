@@ -10,8 +10,8 @@ export function Splash() {
   const n = useNav(), L = useL(), done = useDB(s => s.me.onboarded), app = useDB(s => s.settings.appName);
   useEffect(() => { const t = setTimeout(() => n.reset(done ? "login" : "language"), 2200); return () => clearTimeout(t); }, []); // eslint-disable-line
   return (
-    <button onClick={() => n.reset(done ? "login" : "language")} className="relative flex-1 min-h-dvh bg-night text-white grid place-items-center text-center overflow-hidden">
-      <Clip v="campus" className="absolute inset-0 size-full opacity-35" />
+    <button onClick={() => n.reset(done ? "login" : "language")} className="relative flex-1 min-h-dvh bg-night text-white grid place-items-center content-end pb-[9vh] text-center overflow-hidden">
+      <Clip v="campus" x="65% 0%" className="absolute inset-0 size-full opacity-35" />
       <span className="relative a-pop"><Logo size={84} light /><span className="block text-xl mt-3">{L("Get it wrong once.", "गलती बस एक बार।")}</span></span>
     </button>
   );

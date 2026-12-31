@@ -5,10 +5,10 @@ import { Clip } from "@/components/board";
 /** The four moments side by side, so the whole story is read at a glance.
  *  The last one is advice to parents and claims no feature. */
 const CHAPTERS = [
-  { v: "study", x: "30%", name: "Stuck", title: "A chapter stops making sense", body: "The child reads the same page again, marks slip and they go quiet. Usually it is one small idea nobody has noticed.", label: "A student sitting with his notes, unsure" },
-  { v: "neha-story", x: "47%", name: "Ask", title: "They ask, a teacher answers", body: "No raising a hand in front of sixty others. The teacher sees the exact second of the lecture and starts there.", label: "A teacher in front of a blackboard" },
-  { v: "mentor", x: "40%", name: "Talk", title: "A talk says why", body: "In a one to one session a counsellor listens first. Then they agree small next steps and a day to meet again.", label: "A mentor sitting with a student at a desk" },
-  { v: "home", x: "55%", name: "Home", title: "Someone asks about the day", body: "Parents need not teach Physics. Sit close, listen before advising, and notice the effort as much as the score.", label: "A mother sitting beside her son while he studies" },
+  { v: "study", x: "50%", name: "Stuck", title: "A chapter stops making sense", body: "The child reads the same page again, marks slip and they go quiet. Usually it is one small idea nobody has noticed.", label: "A student reading alone in a library" },
+  { v: "neha-story", x: "50%", name: "Ask", title: "They ask, a teacher answers", body: "No raising a hand in front of sixty others. The teacher sees the exact second of the lecture and starts there.", label: "A teacher explaining a lesson in class" },
+  { v: "mentor", x: "60%", name: "Talk", title: "A talk says why", body: "In a one to one session a counsellor listens first. Then they agree small next steps and a day to meet again.", label: "A mentor talking with a student" },
+  { v: "home", x: "45%", name: "Home", title: "Someone asks about the day", body: "Parents need not teach Physics. Sit close, listen before advising, and notice the effort as much as the score.", label: "A mother reading with her daughter" },
 ];
 
 export function Journey() {
